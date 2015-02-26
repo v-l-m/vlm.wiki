@@ -5,6 +5,8 @@ Bienvenue sur le wiki de documentation et de développement de VLM
 Ce wiki est issu de la migration depuis Trac.
 La liste des pages est à droite, et il reste un travail de reprise et de refonte des liens à faire
 
+Les travaux en cours pour déplacer Neptune vers Neptune2 sont tracés là : [[Déménagement vers Neptune2|MovingToNeptune2]]
+
 #Sommaire
 
 English speakers welcome, please go to EnglishSpeaker or mail to dev _at _ virtual-loup-de-mer.org !
