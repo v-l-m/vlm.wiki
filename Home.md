@@ -6,6 +6,7 @@ Ce wiki est issu de la migration depuis Trac. La liste des pages est à droite, 
 - [x] Renommer les pages de manière uniforme
 - [ ] Supprimer les pages inutiles
 - [ ] Réorganiser le sommaire
+- [ ] Ajuster Footer et SideBar
 
 Les travaux en cours pour déplacer Neptune vers Neptune2 sont tracés là : [[Déménagement vers Neptune2|MovingToNeptune2]]
 
@@ -18,11 +19,8 @@ Il contient:
 * un wiki technique, à ne pas confondre avec le wiki documentaire [VlmWiki](http://wiki.virtual-loup-de-mer.org).
 
 * [Aide (en anglais)](https://help.github.com/articles/markdown-basics/) sur la syntaxe du wiki
-* UtiliserSubversion
-* Avoir un compte UtilisateurDuTrac
-* Avoir un compte UtilisateurDuServeur
-* ConventionsCodeVlm
-* ConventionsGestionDesErreurs
+* [[ConventionsCodeVlm]]
+* [[ConventionsGestionDesErreurs]]
 
 * Ce site.
 * le canal irc #vlm_dev/irc.epiknet.org
