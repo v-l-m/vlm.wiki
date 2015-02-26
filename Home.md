@@ -51,7 +51,7 @@ Il contient:
 #Production
 * [[Piloter la release d'une version|Releasing]]
 * [[Faire une maintenance sur le serveur moteur|MaintenanceEngine]] i.e. : pouvoir basculer le moteur sur un serveur de secours
-* [[Historique des incidents|HistoriqueSuiviIncident]
+* [[Historique des incidents|HistoriqueSuiviIncident]]
 
 #A classer
 * [[Gestion des Wp|Wp]
@@ -59,7 +59,6 @@ Il contient:
 * [wiki:interface jVLM]
 
 * [[Compiler cnvgrib|CompilerCnvgrib]]
-* [[Gestion des utilisateur|GestionUtilisateurs]]
 * [[Configuration|ConfigurationServeur]]
 * [[Gestionnaires]]
 * [[OutilsProduction]]
