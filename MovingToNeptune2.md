@@ -17,66 +17,66 @@ On veut migrer :
 - STEP 8 : shutdown de NEPTUNE
 
 ## STEP1 : Préparation Serveur : OK
-* [x] : install debian (fm)
-* OK : rsync du /root/.ssh (fm)
-* OK : authorisation de la clef publique du root neptune sur lui meme
-* OK : apt-get install rsync : OK
-* OK : maj du sytème (apt-get update && apt-get upgrade)
-* OK : rsync du /etc/ dans /root/etc/ for the record
-  * rsync -avz root@neptune.v-l-m.org:/etc ./
-  * dans /root/sync-etc.sh
-* OK : Script de comparaison des paquets installés dans /root/cmp-dpkg.sh
-* OK : Passer le serveur en UTC
+- [x] install debian (fm)
+- [x] rsync du /root/.ssh (fm)
+- [x] authorisation de la clef publique du root neptune sur lui meme
+- [x] apt-get install rsync : OK
+- [x] maj du sytème (apt-get update && apt-get upgrade)
+- [x] rsync du /etc/ dans /root/etc/ for the record
+  - rsync -avz root@neptune.v-l-m.org:/etc ./
+  - dans /root/sync-etc.sh
+- [x] Script de comparaison des paquets installés dans /root/cmp-dpkg.sh
+- [x] Passer le serveur en UTC
 
 ## STEP2 : Préparation env de dev
-* OK : Création du user dev (uuid : 1001)
+* [x] Création du user dev (uuid : 1001)
 * Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/ConfigurationServeur
-* OK : Rsync du /home/dev de Neptune vers Neptune2
+* [x] Rsync du /home/dev de Neptune vers Neptune2
   * rsync -avz root@v-l-m.org:/home/dev/* /home/dev/
   * dans /root/sync-dev.sh
-* OK : Ajustements conf svn :
-  * DONE : suppression du post-commit hook pour le bot cia (cause des lenteurs en commit)
+* [x] Ajustements conf svn :
+  * [x] suppression du post-commit hook pour le bot cia (cause des lenteurs en commit)
 * Ajustements conf apache
-  * DONE : copie de la conf apache de dev dans sites-available
-  * DONE : a2ensite dev.virtual-loup-de-mer.org
-  * DONE : apt-get install apache2
-  * DONE : a2enmod dav
-  * DONE : apt-get install libapache2-svn
-  * DONE : a2enmod authz_svn
-  * DONE : apt-get install python-setuptools trac trac-accountmanager
+  * [x] copie de la conf apache de dev dans sites-available
+  * [x] a2ensite dev.virtual-loup-de-mer.org
+  * [x] apt-get install apache2
+  * [x] a2enmod dav
+  * [x] apt-get install libapache2-svn
+  * [x] a2enmod authz_svn
+  * [x] apt-get install python-setuptools trac trac-accountmanager
   ********** Argh... c'est le bordel de reprendre à l'identique
-  * DONE : a2dissite dev.virtual-loup-de-mer.org
-  * DONE : apt-get remove libapache2-svn
-  * DONE : apt-get remove python-setuptools trac trac-accountmanager
+  * [x] a2dissite dev.virtual-loup-de-mer.org
+  * [x] apt-get remove libapache2-svn
+  * [x] apt-get remove python-setuptools trac trac-accountmanager
 * Installer awstats ?
 
 ##STEP2BIS : Migration vers GitHub
-* DONE : Test import dans github du svn
+* [x] Test import dans github du svn
   * ~OK, mais pb d'attribution de certains commits (ceux de paparazzia par exemple ;))
-* DONE : Test import trac avec trac2github
+* [x] Test import trac avec trac2github
   * ~OK mais pb de dispositif anti-abuse
   * A ajuster (tempo de 4 secondes + bugfix sur les commentaires)
-* OK : Association des comptes des membres de vlm au projet Phille, FM, Sbs, spf, pzia... to be continued...
-* OK : Conversion des pages wiki trac en markdown avec un peu d'aide du gist https://gist.github.com/somebox/619537
-* OK : Import Github avec les auteurs (on ne touche plus à rien)
-* DONE : Test import wiki dans projet test
-* OK : Faire débloquer le quota anti abuse par github pour pouvoir poster 3000 commentaires + les tickets sans se faire virer
-* OK : Copier le MOVE dans trunk
-* OK : Importer les tickets+comments+milesones+tags dans le projet 'vlm' :
+* [x] Association des comptes des membres de vlm au projet Phille, FM, Sbs, spf, pzia... to be continued...
+* [x] Conversion des pages wiki trac en markdown avec un peu d'aide du gist https://gist.github.com/somebox/619537
+* [x] Import Github avec les auteurs (on ne touche plus à rien)
+* [x] Test import wiki dans projet test
+* [x] Faire débloquer le quota anti abuse par github pour pouvoir poster 3000 commentaires + les tickets sans se faire virer
+* [x] Copier le MOVE dans trunk
+* [x] Importer les tickets+comments+milesones+tags dans le projet 'vlm' :
   NB : les assignee doivent exister dans le projet
-* OK : Importer le wiki une fois le projet 'vlm' stabilisé
+* [x] Importer le wiki une fois le projet 'vlm' stabilisé
 * Convertir les fichiers INSTALL, README, etc... en .md
-* OK : Mettre en place bot irc #769
+* [x] Mettre en place bot irc #769
 * Déplacer MOVE dans le wiki
 * Faire le mail sur la mailing liste
 
 ## STEP3 : Installation VLM
-* DONE : Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/installation
+* [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/installation
 * Suivre la doc (en s'aidant de la conf /etc/ précédente) pour catcher les manques
 * RUNNING : Mettre à jour INSTALL en parallèle
-* OK : Ajuster le script de déploiement pour github (et le script install.sh)
+* [x] Ajuster le script de déploiement pour github (et le script install.sh)
 * Importer les clefs ssh pour l'user vlm
-* OK : Paramètrer neptune2 dans apache en plus des autres
+* [x] Paramètrer neptune2 dans apache en plus des autres
 * Sync histpos ?
 * Tester avec un client en changeant son /etc/hosts
 
