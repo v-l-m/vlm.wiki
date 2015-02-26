@@ -50,7 +50,7 @@ On veut migrer :
   * [x] apt-get remove python-setuptools trac trac-accountmanager
 * [ ] Installer awstats ?
 
-##STEP2BIS : Migration vers GitHub de dev.v-l-m.org
+##STEP2 (BIS) : Migration vers GitHub de dev.v-l-m.org
 * [x] Test import dans github du svn
   * ... mais pb d'attribution de certains commits (ceux de paparazzia par exemple ;))
 * [x] Test import trac avec trac2github
@@ -64,26 +64,36 @@ On veut migrer :
 * [x] Copier le MOVE dans trunk
 * [x] Importer les tickets+comments+milesones+tags dans le projet 'vlm' (NB : les assignee doivent exister dans le projet)
 * [x] Importer le wiki une fois le projet 'vlm' stabilisé
-* [ ]Convertir les fichiers INSTALL, README, etc... en .md
+* [ ] Convertir les fichiers INSTALL, README, etc... en .md
 * [x] Mettre en place bot irc #769
 * [x] Déplacer MOVE dans le wiki
-* [x]Faire le mail sur la mailing liste
+* [x] Faire le mail sur la mailing liste
+* [x] Bloquer les comptes du trac+svn
+* [ ] Créer une redirection de http://dev.v-l-m.org vers http://v-l-m.github.io/vlm/
 
 ## STEP3 : Installation VLM
 * [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/installation
 * [x] Suivre la doc (en s'aidant de la conf /etc/ précédente) pour catcher les manques
 * [ ] Mettre à jour INSTALL en parallèle
 * [x] Ajuster le script de déploiement pour github (et le script install.sh)
+* [x] Modifier les références au site dev.v-l-m.org (Cf. #771)
 * [ ] Importer les clefs ssh pour l'user vlm
 * [x] Paramètrer neptune2 dans apache en plus des autres
-* [ ] ? Sync histpos ?
+* [ ] Sync histpos - Cf. #770
 * [ ] Comparer les fichiers de ~/conf entre les 2 serveurs
 * [ ] Tester avec un client en changeant son /etc/hosts
+* [ ] Vérifier cohérence des gshhs vs .dat pour les tiles
 
 ## STEP4 : TESTS, TESTS, TESTS
 * [ ] Test d'import de course depuis testing
 * [ ] Test de mails
 * [ ] Test de publication de news
+* [ ] Test des outils:
+  * [ ] Frogtools
+  * [ ] QtVlm
+  * [ ] SbsRouteur
+  * [ ] MobiVLM
+  * [ ] Autres ?
 
 ## STEP5 : Sync J-1
 
