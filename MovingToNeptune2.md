@@ -17,7 +17,7 @@ On veut migrer :
 - STEP 8 : shutdown de NEPTUNE
 
 ## STEP1 : Préparation Serveur : OK
-* OK : install debian (fm)
+* [x] : install debian (fm)
 * OK : rsync du /root/.ssh (fm)
 * OK : authorisation de la clef publique du root neptune sur lui meme
 * OK : apt-get install rsync : OK
