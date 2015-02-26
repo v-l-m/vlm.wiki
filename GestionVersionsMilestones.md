@@ -1,17 +1,15 @@
-Le principe d'une faq est d'ajouter les questions aussi bien que les réponses... le but est que les questions soient posées une fois et répondues une seule fois également, donc n'hésitez pas à inscrire la question ici, avant d'appeller à l'aide pour la réponse.
+#Gestion des Versions et des milestones de VLM
 
-En cas de doute, le mettre dans vlmtools. Le but de vlmtools est d'être un incubateur d'idées, de développements, finalisés ou pas.
+#Une version
+* Une version de VLM correspond à une release (une mise à disposition majeure auprès des utilisateurs.
+* Elles sont numérotés par ordre croissant.
+* 0.24.0 est une release initiale
+* 0.24.1 est une version avec un correctif urgent
 
-Si ce qui est développé est utile et doit être intégré dans vlm à terme, il sera toujours temps de le déplacer.
-
-Donc, dès lors que vous avez accès à subversion, ne vous posez pas de question, publiez le code dans vlmtools.
-
-par convention, un projet stocké dans un dépôt subversion possède 3 répertoires :
-* le *trunk*, qui contient la version "courante", celle de travail
-* le *branches* qui contient les versions stables ou maintenues (par exemple branches/version_1_0/)
-* le *tags*, qui sert uniquement à faire des "photos" d'une branche ou du trunk.
-
-La création des photos (pour créer une branche ou tagguer une version) se fait avec la commande svn copy
+#Branches
+* Les branches contiennent une version releasé. C'est historiquement le mode de gestion lié à subversion
+* Les branches sont nommées d'après le numéro de version : Exemple V_0_24
+* Cela pourrait changer à l'avenir...
 
 # Un milestone ?
 
@@ -42,23 +40,3 @@ Nous aurions pu mettre des noms café croissants ou les noms des cap horniers du
 * identité entre milestone et version : la 0.12 correspond au milestone Take Five, etc...
 * la version dans un ticket est la plupart du temps la version courante, celle sur laquelle on a détecté le bug
 * le milestone est le moment ou on souhaite avoir corrigé le ticket. Dans la pratique, comme on est idéaliste, il s'agit du prochain milestone...
-
-# Comment le changer ?
-
-Tout ça ce change dans Admin / Milestones, pour ceux qui sont habilité.
-
-
-
-Au détails des bugs ouverts et fermés pour chaque jalon (milestones)
-
-Si vous rencontrez le pb suivant :
-
-> svn: La copie de travail '/data/www/vlm/trunk/site' est verrouillée
-
-> svn : lancer 'svn cleanup' pour enlever les verrous (cf 'svn help
-
-> cleanup')
-
-mettez vous dans trunk ou même à la racine du subversion
-et executez `svn cleanup trunk`
-
