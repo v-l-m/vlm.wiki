@@ -3,9 +3,9 @@ Bienvenue sur le wiki de documentation et de développement de VLM
 #Work in progress
 
 Ce wiki est issu de la migration depuis Trac. La liste des pages est à droite, et il reste un travail de reprise et de refonte des liens à faire: 
-[x] Renommer les pages de manière uniforme
-[ ] Supprimer les pages inutiles
-[ ] Réorganiser le sommaire
+- [x] Renommer les pages de manière uniforme
+- [ ] Supprimer les pages inutiles
+- [ ] Réorganiser le sommaire
 
 Les travaux en cours pour déplacer Neptune vers Neptune2 sont tracés là : [[Déménagement vers Neptune2|MovingToNeptune2]]
 
