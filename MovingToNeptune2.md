@@ -7,14 +7,14 @@ On veut migrer :
 - minimiser le temps d'interruption
 
 ##Stratégie de bascule
-- STEP 1 : préparation du serveur NEPTUNE2
-- STEP 2 : copie de /home/dev
-- STEP 3 : installation from scratch du /home/vlm + copie base
-- STEP 4 : tests à réaliser
-- STEP 5 : sync J-1
-- STEP 6 : bascule de l'ip du serveur nouveau (dit NEPTUNE2) sur l'ancienne ip du serveur actuel (dit NEPTUNE2)
-- STEP 7 : Phase de surveillance
-- STEP 8 : shutdown de NEPTUNE
+- [x] STEP 1 : préparation du serveur NEPTUNE2
+- [ ] STEP 2 : copie de /home/dev
+- [ ] STEP 3 : installation from scratch du /home/vlm + copie base
+- [ ] STEP 4 : tests à réaliser
+- [ ] STEP 5 : sync J-1
+- [ ] STEP 6 : bascule de l'ip du serveur nouveau (dit NEPTUNE2) sur l'ancienne ip du serveur actuel (dit NEPTUNE2)
+- [ ] STEP 7 : Phase de surveillance
+- [ ] STEP 8 : shutdown de NEPTUNE
 
 ## STEP1 : Préparation Serveur : OK
 - [x] install debian (fm)
@@ -28,9 +28,9 @@ On veut migrer :
 - [x] Script de comparaison des paquets installés dans /root/cmp-dpkg.sh
 - [x] Passer le serveur en UTC
 
-## STEP2 : Préparation env de dev
+## STEP2 : Préparation dev.v-l-m.org
 * [x] Création du user dev (uuid : 1001)
-* Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/ConfigurationServeur
+* [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/ConfigurationServeur
 * [x] Rsync du /home/dev de Neptune vers Neptune2
   * rsync -avz root@v-l-m.org:/home/dev/* /home/dev/
   * dans /root/sync-dev.sh
@@ -44,17 +44,17 @@ On veut migrer :
   * [x] apt-get install libapache2-svn
   * [x] a2enmod authz_svn
   * [x] apt-get install python-setuptools trac trac-accountmanager
-  ********** Argh... c'est le bordel de reprendre à l'identique
+  * ========== Argh... c'est le bordel de reprendre à l'identique
   * [x] a2dissite dev.virtual-loup-de-mer.org
   * [x] apt-get remove libapache2-svn
   * [x] apt-get remove python-setuptools trac trac-accountmanager
-* Installer awstats ?
+* [ ] Installer awstats ?
 
-##STEP2BIS : Migration vers GitHub
+##STEP2BIS : Migration vers GitHub de dev.v-l-m.org
 * [x] Test import dans github du svn
-  * ~OK, mais pb d'attribution de certains commits (ceux de paparazzia par exemple ;))
+  * ... mais pb d'attribution de certains commits (ceux de paparazzia par exemple ;))
 * [x] Test import trac avec trac2github
-  * ~OK mais pb de dispositif anti-abuse
+  * ... mais pb de dispositif anti-abuse
   * A ajuster (tempo de 4 secondes + bugfix sur les commentaires)
 * [x] Association des comptes des membres de vlm au projet Phille, FM, Sbs, spf, pzia... to be continued...
 * [x] Conversion des pages wiki trac en markdown avec un peu d'aide du gist https://gist.github.com/somebox/619537
@@ -62,51 +62,55 @@ On veut migrer :
 * [x] Test import wiki dans projet test
 * [x] Faire débloquer le quota anti abuse par github pour pouvoir poster 3000 commentaires + les tickets sans se faire virer
 * [x] Copier le MOVE dans trunk
-* [x] Importer les tickets+comments+milesones+tags dans le projet 'vlm' :
-  NB : les assignee doivent exister dans le projet
+* [x] Importer les tickets+comments+milesones+tags dans le projet 'vlm' (NB : les assignee doivent exister dans le projet)
 * [x] Importer le wiki une fois le projet 'vlm' stabilisé
-* Convertir les fichiers INSTALL, README, etc... en .md
+* [ ]Convertir les fichiers INSTALL, README, etc... en .md
 * [x] Mettre en place bot irc #769
-* Déplacer MOVE dans le wiki
-* Faire le mail sur la mailing liste
+* [x] Déplacer MOVE dans le wiki
+* [x]Faire le mail sur la mailing liste
 
 ## STEP3 : Installation VLM
 * [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/installation
-* Suivre la doc (en s'aidant de la conf /etc/ précédente) pour catcher les manques
-* RUNNING : Mettre à jour INSTALL en parallèle
+* [x] Suivre la doc (en s'aidant de la conf /etc/ précédente) pour catcher les manques
+* [ ] Mettre à jour INSTALL en parallèle
 * [x] Ajuster le script de déploiement pour github (et le script install.sh)
-* Importer les clefs ssh pour l'user vlm
+* [ ] Importer les clefs ssh pour l'user vlm
 * [x] Paramètrer neptune2 dans apache en plus des autres
-* Sync histpos ?
-* Tester avec un client en changeant son /etc/hosts
+* [ ] ? Sync histpos ?
+* [ ] Comparer les fichiers de ~/conf entre les 2 serveurs
+* [ ] Tester avec un client en changeant son /etc/hosts
 
 ## STEP4 : TESTS, TESTS, TESTS
-* Test d'import de course depuis testing
-* Test de mails
-* Test de publication de news
+* [ ] Test d'import de course depuis testing
+* [ ] Test de mails
+* [ ] Test de publication de news
 
 ## STEP5 : Sync J-1
-* (permettra de documenter ce qu'il y a faire comme sync "just in time")
-* ? Backup serveur via sauvegarde hébergement ?
+
+(permettra de documenter ce qu'il y a faire comme sync "just in time")
+
+* [ ] ? Backup serveur via sauvegarde hébergement ?
 
 ## STEP6 : BASCULE
-* Reboot du serveur NEPTUNE2
-* Arrêter les crons sur NEPTUNE et NEPTUNE2
-* Passer les instances VLM en maintenance sur les 2 serveurs
-* Sync finale
-* Bascule IP
-* Changement des paramètres (réactivation des mails, etc...)
-* Sortie de la maintenance pour NEPTUNE2
-* Relance des crons
-* Test de publication news
+* [ ] Reboot du serveur NEPTUNE2
+* [ ] Arrêter les crons sur NEPTUNE et NEPTUNE2
+* [ ] Passer les instances VLM en maintenance sur les 2 serveurs
+* [ ] Sync finale
+* [ ] Bascule IP
+* [ ] Changement des paramètres (réactivation des mails, etc...)
+* [ ] Sortie de la maintenance pour NEPTUNE2
+* [ ] Relance des crons
+* [ ] Test de publication news
+* [ ] Annonce sur le forum
 
 ## STEP7 : 
-* Vérifier la publication des news
-* Vérifier l'import de course la première fois
-* Vérifier les envois de mails
-* Import de course en réel
+* [ ] Vérifier la publication des news
+* [ ] Vérifier l'import de course la première fois
+* [ ] Vérifier les envois de mails
+* [ ] Import de course en réel
 Quoi surveiller d'autre ?
 
 ##STEP 8
-Fin de Neptune (so long)
+* [ ] Anoncer sur le forum
+* [ ] Fin de Neptune (so long)
 
