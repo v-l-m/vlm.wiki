@@ -48,16 +48,17 @@ Il contient:
 * [wiki:installation] Installation des composants/de vlm sur l'hébergement de production
 * [wiki:developpment] Création  d'un environnement de dev (prérequis : savoir faire / avoir fait l'installation supra)
 
-* [wiki:releasing Piloter la release d'une version]
-* [wiki:engine_maintenance Faire une maintenance sur le serveur moteur] i.e. : pouvoir basculer le moteur sur un serveur de secours
-* [wiki:historique_suivi_incident]
+#Production
+* [[Piloter la release d'une version|Releasing]]
+* [[Faire une maintenance sur le serveur moteur|MaintenanceEngine]] i.e. : pouvoir basculer le moteur sur un serveur de secours
+* [[Historique des incidents|HistoriqueSuiviIncident]]
 
-* [wiki:wp Gestion des Wp]
+#A classer
+* [[Gestion des Wp|Wp]
 * [wiki:race Publication de courses]
 * [wiki:interface jVLM]
 
 * [[Compiler cnvgrib|CompilerCnvgrib]]
-* [[Gestion des utilisateur|GestionUtilisateurs]]
 * [[Configuration|ConfigurationServeur]]
 * [[Gestionnaires]]
 * [[OutilsProduction]]
