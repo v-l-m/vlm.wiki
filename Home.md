@@ -5,7 +5,7 @@ Bienvenue sur le wiki de documentation et de développement de VLM
 Ce wiki est issu de la migration depuis Trac. La liste des pages est à droite, et il reste un travail de reprise et de refonte des liens à faire: 
 - [x] Renommer les pages de manière uniforme
 - [x] Créer Footer & Sidebar
-- [ ] Supprimer les pages inutiles
+- [x] Supprimer les pages inutiles
 - [ ] Réorganiser le sommaire
 - [ ] Ajuster Footer et SideBar
 
@@ -33,8 +33,8 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[Module site|ModuleSite]] qui contient aussi les [[webservices]
 * [[Module medias|ModuleMedias]] : contient tous les documents "lourds" (images) utiles à vlm.
 * [[Module moteur|ModuleMoteur]]
-* [[Module lib/phpcommno|ModulePhpcommon|]
-* [[Module lib/vlm-c|ModuleVlmc] : une réécriture en C de la gestion du vent et des côtes.
+* [[Module lib/phpcommno|ModulePhpcommon]]
+* [[Module lib/vlm-c|ModuleVlm-c]] : une réécriture en C de la gestion du vent et des côtes.
 * [[Module grib|ModuleGrib]] : le module qui centralise la récupération des sources de données (vent pour l'instant) externe
 * [[Module tests|ModuleTests]] : répertorie les outils de tests du code de vlm
 * [[Module jvlm|ModuleJvlm]]
@@ -56,7 +56,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[Historique des incidents|HistoriqueSuiviIncident]]
 
 #A classer
-* [[Gestion des Wp|Wp]
+* [[Gestion des Wp|Wp]]
 * [[Race]] Publication de courses ?
 * [[GestionFlotteJoueur]]
 
