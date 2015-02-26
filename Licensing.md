@@ -1,5 +1,6 @@
 Cette page a pour but de centraliser les réflexions sur la politique de licence de VLM.
 
+#Généralités
 VLM est composé de plusieurs type d'éléments :
 
 * les données de modélisation (gshhs, météo, ....)

@@ -1,3 +1,6 @@
+#Compilation de cnvgrib
+
+#g2lib
 	cd ~/tmp
 	sudo apt-get install --reinstall zlibc zlib1g zlib1g-dev
 	wget http://www.nco.ncep.noaa.gov/pmb/codes/GRIB2/g2lib-1.4.0.tar
@@ -25,7 +28,8 @@
 	
 	
 	make
-	
+
+#w3lib	
 	cd ..
 	
 	wget http://www.nco.ncep.noaa.gov/pmb/codes/GRIB2/w3lib-2.0.2.tar
@@ -36,7 +40,8 @@
 	
 	quitter vi
 	make
-	
+
+#cnvgrib
 	cd ..
 	wget http://www.nco.ncep.noaa.gov/pmb/codes/GRIB2/cnvgrib-1.4.1.tar
 	tar xvf cnvgrib-1.4.1.tar
@@ -61,6 +66,8 @@
 	
 	quitter vi
 	make
+
+#installer
 	cp ./cnvgrib ~/bin
-	
+
 	et voila :)

@@ -10,7 +10,7 @@ Cette page vise à expliquer une manière de monter son environnement de dévelo
 
 # Prérequis
 
-* avoir installé VLM comme indiqué dans [wiki:installation]
+* avoir installé VLM comme indiqué dans [[Installation]]
 * la suite suppose que vous avez donc un répertoire `/home/vlm` qui est votre répertoire racine
  
 # Nota bene
@@ -168,9 +168,8 @@ Les scripts shell de VLM présupposent que la variable VLMRACINE est définie.
 Donc si vous souhaitez lancer un run moteur, par exemple, dans la branche trunk, il faut avoir défini la variable
 
 Exemple :
-	
+
 	VLMRACINE=/home/vlm/svn/trunk ; /home/vlm/svn/trunk/moteur/cron-vlm.sh
-	
 
 # Crontab
 
@@ -183,4 +182,3 @@ Dans ce cas, créer un fichier robots.txt dans 'site' qui contient :
 	
 	User-Agent: *
 	Disallow: /
-	

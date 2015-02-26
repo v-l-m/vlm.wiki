@@ -1,6 +1,6 @@
 Cette page est destinée à décrire le modèle VLM de gestion des JOUEURS (=players) pour qu'ils puissent avoir plusieurs BATEAUX (=boats), ainsi que les modalités de migration de l'ancien modèle vers le nouveau.
 
-# Etat des lieux, juin 2010
+#Etat des lieux, juin 2010
 
 * un utilisateur un compte
 * tout est dans la table *user*, hormis
@@ -8,7 +8,7 @@ Cette page est destinée à décrire le modèle VLM de gestion des JOUEURS (=pla
   * les logs utilisateurs dans *user_action*
   * les résultats aux courses, dans les tables races_results et waypoints_crossing
 
-# Les inconvénients
+#Les inconvénients
 
 * partage de mots de passe entre utilisateurs pour le boat-sitting
   * mauvais principe de sécurité
@@ -26,7 +26,7 @@ Cette page est destinée à décrire le modèle VLM de gestion des JOUEURS (=pla
   * impossible de consolider des classements...
   * ...etc...
 
-# Sémantique & conventions
+#Sémantique & conventions
 
 * player skipper 
 * boat un bateau tel qu'actuellement
@@ -36,7 +36,7 @@ Cette page est destinée à décrire le modèle VLM de gestion des JOUEURS (=pla
 * un idusers #<idusers>
 * un idplayers @<idplayers>
 
-# Spec Générale / expression de besoin 
+#Spec Générale / expression de besoin 
 
 * Un *player_' a plusieurs (0..n) '_boats*.
 * Un boat appartient à UN player
@@ -45,7 +45,7 @@ Cette page est destinée à décrire le modèle VLM de gestion des JOUEURS (=pla
 * Un joueur à des préférences propres (équipe, pays, email, ...)
 * La transition doit être gérable pour les outils comme pour les joueurs.
 
-# Contraintes / Questions
+#Contraintes / Questions
 
 ## Technique & Outils
 

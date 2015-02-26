@@ -3,6 +3,7 @@ C'est décrit dans DeploiementTesting.
 
 Les instructions de déploiement d'une version à l'autre sont décrites en général en détail dans le fichier hosting/UPGRADE.
 
+#Principes
 L'usage, et les contraintes d'architecture ont permis de stabiliser les constats suivants :
 
 * on distingue 3 type d'unité de déploiement :
