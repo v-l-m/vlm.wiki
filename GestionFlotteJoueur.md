@@ -2,14 +2,14 @@
 L'accès à la liste des bateaux d'un joueur à lieu via le ws playerinfo/fleet.php.
 
 Ce service renvoie la flotte du joueur loggé sous la forme
-	
-	{"fleet":
-	    {"10555":
-	          {"idu":10555,"boatpseudo":"test_pho","boatname":"kiekeboe","engaged":20100905},
-	     "10576":
-	          {"idu":10576,"boatpseudo":"Chinook","boatname":"Chinook","engaged":0}
-	    }
-	,"success":true}
+
+`	{"fleet":`
+	    `{"10555":`
+	          `{"idu":10555,"boatpseudo":"test_pho","boatname":"kiekeboe","engaged":20100905},`
+	     `"10576":`
+	          `{"idu":10576,"boatpseudo":"Chinook","boatname":"Chinook","engaged":0}`
+	    `}`
+	`,"success":true}`
 	
 
 Par défaut, le service renvoie la liste des bateaux du joueur loggé, mais en ajoutant un paramètre ?idp=xxx on récupère la liste des bateaux dudit joueur.
