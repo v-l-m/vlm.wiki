@@ -1,2 +1,4 @@
 - [[Accueil|Home]]
 - [Into the code](https://github.com/v-l-m/vlm/wiki#plongez-dans-le-code)
+- [Installation](https://github.com/v-l-m/vlm/wiki#installation)
+- [Production](https://github.com/v-l-m/vlm/wiki#production)
