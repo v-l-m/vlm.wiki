@@ -7,8 +7,8 @@ On veut migrer :
 - minimiser le temps d'interruption
 
 ##Stratégie de bascule
-- [x] STEP 1 : préparation du serveur NEPTUNE2
-- [ ] STEP 2 : copie de /home/dev
+- [ ] STEP 1 : préparation du serveur NEPTUNE2
+- [ ] STEP 2 : environnement de dev
 - [ ] STEP 3 : installation from scratch du /home/vlm + copie base
 - [ ] STEP 4 : tests à réaliser
 - [ ] STEP 5 : sync J-1
@@ -16,7 +16,7 @@ On veut migrer :
 - [ ] STEP 7 : Phase de surveillance
 - [ ] STEP 8 : shutdown de NEPTUNE
 
-## STEP1 : Préparation Serveur : OK
+## STEP1 : Préparation Serveur
 - [x] install debian (fm)
 - [x] rsync du /root/.ssh (fm)
 - [x] authorisation de la clef publique du root neptune sur lui meme
@@ -27,6 +27,7 @@ On veut migrer :
   - dans /root/sync-etc.sh
 - [x] Script de comparaison des paquets installés dans /root/cmp-dpkg.sh
 - [x] Passer le serveur en UTC
+- [ ] ntp client
 
 ## STEP2 : Préparation dev.v-l-m.org
 * [x] Création du user dev (uuid : 1001)
@@ -48,7 +49,7 @@ On veut migrer :
   * [x] a2dissite dev.virtual-loup-de-mer.org
   * [x] apt-get remove libapache2-svn
   * [x] apt-get remove python-setuptools trac trac-accountmanager
-* [ ] Installer awstats ?
+* [ ] Installer awstats
 
 ##STEP2 (BIS) : Migration vers GitHub de dev.v-l-m.org
 * [x] Test import dans github du svn
@@ -70,6 +71,8 @@ On veut migrer :
 * [x] Faire le mail sur la mailing liste
 * [x] Bloquer les comptes du trac+svn
 * [ ] Créer une redirection de http://dev.v-l-m.org vers http://v-l-m.github.io/vlm/
+* [ ] OU créer une copie dynamique ?
+* [ ] nettoyer le /home/dev (faire une copie de sauvegarde compressée et zou)
 
 ## STEP3 : Installation VLM
 * [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/installation
@@ -81,13 +84,14 @@ On veut migrer :
 * [ ] Importer les clefs ssh pour l'user vlm
 * [x] Paramètrer neptune2 dans apache en plus des autres
 * [ ] Tester Sync histpos - Cf. #770
+  * [ ] Ajuster taille fs. #770
   * [x] sur Neptune1 base/scripts/dump-history.sh (attention à l'espace disponible, il faut plusieurs Go)
-  * [ ] KO : Import dans Neptune 2 : pb taille fs. #770
-  * [ ] Mettre en place une synchro ?
+  * [ ] Importer le dump-history
 * [ ] Comparer les fichiers de ~/conf entre les 2 serveurs
 * [ ] Tester avec un client en changeant son /etc/hosts
 * [ ] Vérifier cohérence des gshhs vs .dat pour les tiles @stephpen #772
 * [x] Rsync archives gribs
+* [ ] Préparer script de sync des gribs
 
 ## STEP4 : TESTS, TESTS, TESTS
 * [ ] Test d'import de course depuis testing @Phille
@@ -106,22 +110,25 @@ On veut migrer :
 * [ ] Resync
   * [ ] désactiver le dbclean ?
   * [ ] alive et history
+  * [ ] gribs
 * [ ] ? Backup serveur via sauvegarde hébergement ?
 
 ## STEP6 : BASCULE
 * [ ] Reboot du serveur NEPTUNE2
 * [ ] Arrêter les crons sur NEPTUNE et NEPTUNE2
-* [ ] Passer les instances VLM en maintenance sur les 2 serveurs
+* [ ] Passer les instances VLM en maintenance sur les 2 serveurs **Début Indispo**
 * [ ] Sync finale
-  * [ ] dump-alive
+  * [ ] Sync dump-alive
   * [ ] Sync de l'historique des positions
+  * [ ] Sync gribs
 * [ ] Bascule IP
 * [ ] Changement des paramètres (réactivation des mails, etc...)
-* [ ] Sortie de la maintenance pour NEPTUNE2
+* [ ] Redéploiement en terminant par site
+* [ ] Sortie de la maintenance pour NEPTUNE2 **Fin indispo**
 * [ ] Relance des crons
 * [ ] Test de publication news
 * [ ] Annonce sur le forum
-* [ ] Sync gribs
+
 
 ## STEP7 : 
 * [ ] Vérifier la publication des news
