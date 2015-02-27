@@ -48,7 +48,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[SocialNetworks]] Connexion aux réseaux sociaux
 
 * [[Installation]] Installation des composants/de vlm sur l'hébergement de production
-* [[Developpment]] Création  d'un environnement de dev (prérequis : savoir faire / avoir fait l'installation supra)
+* [[Developpement]] Création  d'un environnement de dev (prérequis : savoir faire / avoir fait l'installation supra)
 
 #Production
 * [[Piloter la release d'une version|Releasing]]
@@ -59,6 +59,5 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[Gestion des Wp|Wp]]
 * [[Race]] Publication de courses ?
 * [[GestionFlotteJoueur]]
-
 * [[Compiler cnvgrib|CompilerCnvgrib]]
 * [[OutilsProduction]]
