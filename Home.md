@@ -1,20 +1,21 @@
 Bienvenue sur le wiki de documentation et de développement de VLM
 
-#Work in progress
-
-Les travaux en cours pour déplacer Neptune vers Neptune2 sont tracés là : [[Déménagement vers Neptune2|MovingToNeptune2]]
-
-#Contacts
-
-* English speakers welcome, please go to [[EnglishSpeaker]] or mail to dev _at _ virtual-loup-de-mer.org !
-* le canal irc #vlm_dev/irc.epiknet.org
-* Mailing liste. [https://groups.google.com/forum/#!forum/vlm-devel] (l'inscription sera modérée manuellement)
-
-#Sommaire
+#Intro
 
 Cet espace est destiné à coordonner les efforts de développement de [Vlm](http://virtual-loup-de-mer.org).
 * ce wiki, à ne pas confondre avec le wiki documentaire [VlmWiki](http://wiki.virtual-loup-de-mer.org).
 * [Aide (en anglais)](https://help.github.com/articles/markdown-basics/) sur la syntaxe du wiki
+
+##Contacts
+
+* English speakers welcome, please go to [[EnglishSpeaker]] or mail to dev _at _ v-l-m.org !
+* le canal irc #vlm_dev/irc.epiknet.org
+* Mailing liste. [https://groups.google.com/forum/#!forum/vlm-devel] (l'inscription sera modérée manuellement)
+* Si vous cherchez les points d'entrées sur les outils de vlm, c'est [[par là|Outil]]
+
+##Work in progress
+
+Les travaux en cours pour déplacer Neptune vers Neptune2 sont tracés là : [[Déménagement vers Neptune2|MovingToNeptune2]]
 
 #Plongez dans le code
 
