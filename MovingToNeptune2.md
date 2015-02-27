@@ -23,7 +23,7 @@ On veut migrer :
 - [x] apt-get install rsync : OK
 - [x] maj du sytème (apt-get update && apt-get upgrade)
 - [x] rsync du /etc/ dans /root/etc/ for the record
-  - rsync -avz root@neptune.v-l-m.org:/etc ./
+  - rsync -avz root@neptune.v-l-m.org:/etc /root/
   - dans /root/sync-etc.sh
 - [x] Script de comparaison des paquets installés dans /root/cmp-dpkg.sh
 - [x] Passer le serveur en UTC
@@ -75,30 +75,37 @@ On veut migrer :
 * [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/installation
 * [x] Suivre la doc (en s'aidant de la conf /etc/ précédente) pour catcher les manques
 * [ ] Mettre à jour INSTALL en parallèle
+  * [x] Attention : faire un base/scripts/dump-alive.sh a une heure creuse et entre 2 runs principaux du moteur
 * [x] Ajuster le script de déploiement pour github (et le script install.sh)
 * [x] Modifier les références au site dev.v-l-m.org (Cf. #771)
 * [ ] Importer les clefs ssh pour l'user vlm
 * [x] Paramètrer neptune2 dans apache en plus des autres
-* [ ] Sync histpos - Cf. #770
+* [ ] Tester Sync histpos - Cf. #770
+  * [x] sur Neptune1 base/scripts/dump-history.sh (attention à l'espace disponible, il faut plusieurs Go)
+  * [ ] KO : Import dans Neptune 2 : pb taille fs. #770
+  * [ ] Mettre en place une synchro ?
 * [ ] Comparer les fichiers de ~/conf entre les 2 serveurs
 * [ ] Tester avec un client en changeant son /etc/hosts
-* [ ] Vérifier cohérence des gshhs vs .dat pour les tiles
+* [ ] Vérifier cohérence des gshhs vs .dat pour les tiles @stephpen #772
+* [x] Rsync archives gribs
 
 ## STEP4 : TESTS, TESTS, TESTS
-* [ ] Test d'import de course depuis testing
-* [ ] Test de mails
-* [ ] Test de publication de news
+* [ ] Test d'import de course depuis testing @Phille
+* [ ] Test de mails par @pzia
+* [ ] Test de publication de news à faire par @pzia
 * [ ] Test des outils:
   * [ ] Frogtools
-  * [ ] QtVlm
-  * [ ] SbsRouteur
+  * [ ] QtVlm @maitaivw
+  * [ ] SbsRouteur @sbsrouteur
   * [ ] MobiVLM
   * [ ] Autres ?
 
 ## STEP5 : Sync J-1
 
 (permettra de documenter ce qu'il y a faire comme sync "just in time")
-
+* [ ] Resync
+  * [ ] désactiver le dbclean ?
+  * [ ] alive et history
 * [ ] ? Backup serveur via sauvegarde hébergement ?
 
 ## STEP6 : BASCULE
@@ -106,12 +113,15 @@ On veut migrer :
 * [ ] Arrêter les crons sur NEPTUNE et NEPTUNE2
 * [ ] Passer les instances VLM en maintenance sur les 2 serveurs
 * [ ] Sync finale
+  * [ ] dump-alive
+  * [ ] Sync de l'historique des positions
 * [ ] Bascule IP
 * [ ] Changement des paramètres (réactivation des mails, etc...)
 * [ ] Sortie de la maintenance pour NEPTUNE2
 * [ ] Relance des crons
 * [ ] Test de publication news
 * [ ] Annonce sur le forum
+* [ ] Sync gribs
 
 ## STEP7 : 
 * [ ] Vérifier la publication des news
