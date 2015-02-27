@@ -1,6 +1,8 @@
 Cette page vis à préparer et décrire la procédure de bascule temporaire sur un serveur de secours, par exemple, pour pouvoir rebooter le serveur principal pour un upgrade de noyau ou une vérification des disques.
 
-*Problème principal de cette procédure : elle ne fonctionne que si le "serveur principal" n'est pas le serveur mysql maitre...'* (donc il faut adapter avant la façon dont fonctionne Vlm)
+* Problème principal de cette procédure : elle ne fonctionne que si le "serveur principal" n'est pas le serveur mysql maitre...'* (donc il faut adapter avant la façon dont fonctionne Vlm)
+* Retour d'expérience du [[Déplacement de Neptune vers Neptune2|MovingToNeptune2]]
+  * il faut tenir compte de la table histpos : Si c'est pour une bascule courte, le mieux est de désactiver le cron vlm-clean pour ne pas avoir à migrer les traces 
 
 # Hypothèses
 

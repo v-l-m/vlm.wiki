@@ -92,6 +92,8 @@ On veut migrer :
 * [ ] Vérifier cohérence des gshhs vs .dat pour les tiles @stephpen #772
 * [x] Rsync archives gribs
 * [ ] Préparer script de sync des gribs
+* [ ] Vérifier le paramètrage du vhost grib.v-l-m.org
+* [ ] Vérifier le paramètrage des vhosts de cache
 
 ## STEP4 : TESTS, TESTS, TESTS
 * [ ] Test d'import de course depuis testing @Phille

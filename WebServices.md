@@ -7,7 +7,7 @@ Webservices offerts par Vlm.
      * *Méthode non recommandée* : utiliser l'argument ?forcefmt=json (ou &... s'il y'a déja un argument).
    * protections anti XSS : rester propre sur la correspondance {URL du web service appelé, URL de la page consommatrice} au niveau du nom de domaine. Le navigateur peut refuser cette utilisation de ressources (risque de sécurité).
 * les requêtes http doivent avoir un User-Agent correct (ou bien celui du navigateur client, ou bien un User-Agent qui identifie l'outil et sa version).
-   * Voir la page VlmHttp (bonnes pratiques)
+   * Voir la page [[VlmHttp]] (bonnes pratiques)
 
 A partir de la version 0.14 de VLM, l'authentification sur un login par joueur (*player mode*). Par défaut, un player est loggué sur son premier bateau et les webservices concernent ce bateau.
 * Pour "switcher" de bateau, il faut ajouter `select_idu=XXX` dans les paramètres http.
@@ -252,4 +252,3 @@ Renvoie la String table selon la langue du joueur.
 * usage : en cas d'erreur, un renvoi vers la doc.
 
 *Il est recommandé de lire ce résultat afin de tenir compte du message d'erreur potentiel et de le logguer ou d'avertir l'utilisateur.*
-[[BR]]

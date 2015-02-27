@@ -122,4 +122,3 @@ Cette page est destinée à décrire le modèle VLM de gestion des JOUEURS (=pla
 * le ticket X pour distinguer le pays du pavillon (?)
 * le ticket X pour la gestion d'équipe
 * le ticket X pour un classement par podium et par joueur
-

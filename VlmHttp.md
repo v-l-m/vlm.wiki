@@ -1,10 +1,9 @@
 Cette page essaye de documenter les bonnes pratiques pour VLM et les accès http.
 
 VLM est une application ouverte avec beaucoup d'information accessible assez librement par navigateur, ou tout logiciel parlant le http.
-
 Il y a cependant des bonnes pratiques à respecter, afin d'assurer la pérénité de votre développement et celle de VLM.
 
-* *UTILISER* les [webservices]. S'il vous en manque, demandez (ouvrez un ticket ou faites un mail) C'est la meilleure façon de faire progresser tout le monde.
+* *UTILISER* les [[WebServices]]. S'il vous en manque, demandez (ouvrez un ticket ou faites un mail) C'est la meilleure façon de faire progresser tout le monde.
 * Le format texte est gardé pour la compatibilité provisoirement mais *n'est pas garanti*.
 
 * les requêtes http doivent avoir un User-Agent correct

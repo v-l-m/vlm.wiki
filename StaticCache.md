@@ -8,7 +8,7 @@ Un répertoire cache est défini dans :
 * param.php (niveau applicatif)
 * conf_script (niveau déploiement)
 
-Ce répertoire correspond au /cache/ du serveur web. (pour l'instant)
+Ce répertoire correspond au ~/cache/ du serveur web
 
 # Demande d'un objet inexistant
 
@@ -24,7 +24,6 @@ Comme précédemment, si ce n'est que l'erreur 404 n'est pas déclenché car l'e
 # Appel du handler cache.php
 
 cache.php matche l'url demandé et redirige vers l'url dynamique capable de générer le contenu demandé.
-
 C'est à l'url appellé de mettre à jour le cache !
 
 # /cache/
