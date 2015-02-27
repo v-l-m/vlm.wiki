@@ -64,19 +64,18 @@
 
 # Retour d'expérience
 
-* Mettre à jour les [wiki:releaseHints chausses trappes]
+* Mettre à jour les [[chausses trappes|ReleaseHints]]
 * Mettre à jour cette page
 
-* [wiki:releasing0.13 Release de la 0.13] *OK*
-* [wiki:releasing0.14 Release de la 0.14] *OK*
-* [wiki:releasing0.15 Release de la 0.15] *OK*
-* [wiki:releasing0.16 Release de la 0.16] *OK*
-* [wiki:releasing0.17 Release de la 0.17] *OK*
-* [wiki:releasing0.18 Release de la 0.18] *OK*
-* [wiki:releasing0.19 Release de la 0.19] *OK*
-* [wiki:releasing0.20 Release de la 0.20] *OK*
-* [wiki:releasing0.21 Release de la 0.21] *OK*
-* [wiki:releasing0.22 Release de la 0.22] *OK*
-* [wiki:releasing0.23 Release de la 0.23] *OK*
-* [wiki:releasing0.24 Release de la 0.24]
-
+* [[Release de la 0.13|releasing0.13]] *OK*
+* [[Release de la 0.14|releasing0.14]] *OK*
+* [[Release de la 0.15|releasing0.15]] *OK*
+* [[Release de la 0.16|releasing0.16]] *OK*
+* [[Release de la 0.17|releasing0.17]] *OK*
+* [[Release de la 0.19|releasing0.18]] *OK*
+* [[Release de la 0.19|releasing0.19]] *OK*
+* [[Release de la 0.20|releasing0.20]] *OK*
+* [[Release de la 0.21|releasing0.21]] *OK*
+* [[Release de la 0.22|releasing0.22]] *OK*
+* [[Release de la 0.23|releasing0.23]] *OK*
+* [[Release de la 0.24|releasing0.24]] *OK*
