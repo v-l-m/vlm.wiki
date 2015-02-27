@@ -7,7 +7,7 @@ On veut migrer :
 - minimiser le temps d'interruption
 
 ##Stratégie de bascule
-- [ ] STEP 1 : préparation du serveur NEPTUNE2
+- [x] STEP 1 : préparation du serveur NEPTUNE2
 - [ ] STEP 2 : environnement de dev
 - [ ] STEP 3 : installation from scratch du /home/vlm + copie base
 - [ ] STEP 4 : tests à réaliser
@@ -22,19 +22,18 @@ On veut migrer :
 - [x] authorisation de la clef publique du root neptune sur lui meme
 - [x] apt-get install rsync : OK
 - [x] maj du sytème (apt-get update && apt-get upgrade)
-- [x] rsync du /etc/ dans /root/etc/ for the record
-  - rsync -avz root@neptune.v-l-m.org:/etc /root/
-  - dans /root/sync-etc.sh
+- [x] rsync du /etc/ dans /root/etc/ for the record : `rsync -avz root@neptune.v-l-m.org:/etc /root/` (mis dans /root/sync-etc.sh)
 - [x] Script de comparaison des paquets installés dans /root/cmp-dpkg.sh
-- [x] Passer le serveur en UTC
-- [ ] ntp client
+- [x] Passer le serveur en UTC `dpkg-reconfigure tzdata`
+- [x] ntp client `apt-get install ntpdate && ntpdate-debian`
 
 ## STEP2 : Préparation dev.v-l-m.org
+###Prérequis
 * [x] Création du user dev (uuid : 1001)
+* [x] Rsync du /home/dev de Neptune vers Neptune2 `rsync -avz root@v-l-m.org:/home/dev/* /home/dev/` dans /root/sync-dev.sh
+
+### Migration (avortée) de svn+trac
 * [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/ConfigurationServeur
-* [x] Rsync du /home/dev de Neptune vers Neptune2
-  * rsync -avz root@v-l-m.org:/home/dev/* /home/dev/
-  * dans /root/sync-dev.sh
 * [x] Ajustements conf svn :
   * [x] suppression du post-commit hook pour le bot cia (cause des lenteurs en commit)
 * Ajustements conf apache
@@ -45,13 +44,13 @@ On veut migrer :
   * [x] apt-get install libapache2-svn
   * [x] a2enmod authz_svn
   * [x] apt-get install python-setuptools trac trac-accountmanager
-  * ========== Argh... c'est le bordel de reprendre à l'identique
+
+### Remise à l'identique
   * [x] a2dissite dev.virtual-loup-de-mer.org
   * [x] apt-get remove libapache2-svn
   * [x] apt-get remove python-setuptools trac trac-accountmanager
-* [ ] Installer awstats
 
-##STEP2 (BIS) : Migration vers GitHub de dev.v-l-m.org
+### Migration vers GitHub de dev.v-l-m.org
 * [x] Test import dans github du svn
   * ... mais pb d'attribution de certains commits (ceux de paparazzia par exemple ;))
 * [x] Test import trac avec trac2github
@@ -69,10 +68,14 @@ On veut migrer :
 * [x] Mettre en place bot irc #769
 * [x] Déplacer MOVE dans le wiki
 * [x] Faire le mail sur la mailing liste
-* [x] Bloquer les comptes du trac+svn
-* [ ] Créer une redirection de http://dev.v-l-m.org vers http://v-l-m.github.io/vlm/
-* [ ] OU créer une copie dynamique ?
-* [ ] nettoyer le /home/dev (faire une copie de sauvegarde compressée et zou)
+* [x] Bloquer les comptes du trac+svn sur Neptune 1
+
+###Redirections
+* [x] Créer une redirection de http://dev.v-l-m.org vers http://v-l-m.github.io/vlm/
+* [x] nettoyer le /home/dev + tar -cvf /root/dev.vlm.tar.gz /home/dev
+
+###Autres services de dev
+* [ ] Installer awstats
 
 ## STEP3 : Installation VLM
 * [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/installation
@@ -84,19 +87,18 @@ On veut migrer :
 * [ ] Importer les clefs ssh pour l'user vlm
 * [x] Paramètrer neptune2 dans apache en plus des autres
 * [ ] Tester Sync histpos - Cf. #770
-  * [ ] Ajuster taille fs. #770
+  * [x] Ajuster taille fs #770
   * [x] sur Neptune1 base/scripts/dump-history.sh (attention à l'espace disponible, il faut plusieurs Go)
-  * [ ] Importer le dump-history
+  * [ ] Désactiver les logs binaires, Importer le dump-history, réactiver les logs binaires
 * [ ] Comparer les fichiers de ~/conf entre les 2 serveurs
-* [ ] Tester avec un client en changeant son /etc/hosts
+* [x] Tester avec un client en changeant son /etc/hosts
 * [ ] Vérifier cohérence des gshhs vs .dat pour les tiles @stephpen #772
 * [x] Rsync archives gribs
-* [ ] Préparer script de sync des gribs
-* [ ] Vérifier le paramètrage du vhost grib.v-l-m.org
+* [x] Vérifier le paramètrage du vhost grib.v-l-m.org
 * [ ] Vérifier le paramètrage des vhosts de cache
 
 ## STEP4 : TESTS, TESTS, TESTS
-* [ ] Test d'import de course depuis testing @Phille
+* [ ] Test d'import de course depuis testing @Phille @Sbsrouteur
 * [ ] Test de mails par @pzia
 * [ ] Test de publication de news à faire par @pzia
 * [ ] Test des outils:
@@ -112,8 +114,9 @@ On veut migrer :
 * [ ] Resync
   * [ ] désactiver le dbclean ?
   * [ ] alive et history
-  * [ ] gribs
-* [ ] ? Backup serveur via sauvegarde hébergement ?
+* [ ] Check
+  * Taille des fichiers gribs sur Neptune 2 vs Neptune 1
+* [ ] ? Backup serveur via sauvegarde hébergement @fm
 
 ## STEP6 : BASCULE
 * [ ] Reboot du serveur NEPTUNE2
