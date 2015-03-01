@@ -188,7 +188,7 @@ On veut migrer :
 * [ ] Anonce sur le forum
 * [ ] Fin de Neptune (so long)
 
-##STEP 9 : Bonnus
+##STEP 9 : Bonus
 * [ ] Installer awstats
 * [ ] Mieux utiliser les fonctions d'hébergement de github (utiliser un cname de dev.v-l-m.org vers leur hébergement)
 * [ ] Passage en gshhs 2.3.3 @stephpen #772
