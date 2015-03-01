@@ -20,8 +20,8 @@ On veut migrer :
 - [x] install debian (fm)
 - [x] rsync du /root/.ssh (fm)
 - [x] authorisation de la clef publique du root neptune sur lui meme
-- [x] apt-get install rsync : OK
-- [x] maj du sytème (apt-get update && apt-get upgrade)
+- [x] `apt-get install rsync`
+- [x] maj du sytème : `apt-get update && apt-get upgrade`
 - [x] rsync du /etc/ dans /root/etc/ for the record : `rsync -avz root@neptune.v-l-m.org:/etc /root/` (mis dans /root/sync-etc.sh)
 - [x] Script de comparaison des paquets installés dans /root/cmp-dpkg.sh
 - [x] Passer le serveur en UTC `dpkg-reconfigure tzdata`
@@ -163,20 +163,21 @@ On veut migrer :
 * [ ] Préparation bascule IP & DNS (TTL) @fmicaux & communication IP de l'ex Neptune à sbs & paparazzia
 
 ## STEP6 : BASCULE
-###Amont
-
+###Amont (avant 22h)
 * [ ] Changement des paramètres (réactivation des mails, etc...)
 * [ ] Arrêter les crons sur NEPTUNE2
 * [ ] `DROP TABLE histpos;`
 * [ ] `RENAME TABLE histpos2 histpos;`
+
 ###Au top !
-* [ ] Arrpeter les crons sur NEPTUNE1 **Début indispo**
-* [ ] ~/sync1.sh (1min)
+* [ ] Stop les crons sur NEPTUNE1 **Début indispo**
+* [ ] `~/sync1.sh` (1min)
 * [ ] Bascule IP (1min)
+* [ ] (en root) `~/syncroot.sh` (Remise des binary logs pour mysql et mysql restart et apache restart)
 * [ ] Relance des crons **Fin indispo**
+
 ###Aval
 * [ ] Publication news "Changement du serveur terminé"
-* [ ] Remise des binary logs pour mysql
 * [ ] Annonce sur le forum
 
 ## STEP7 : Vérifications 
