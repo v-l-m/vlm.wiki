@@ -12,9 +12,9 @@ On veut migrer :
 - [ ] STEP 3 : installation from scratch du /home/vlm + copie base
 - [ ] STEP 4 : tests à réaliser
 - [ ] STEP 5 : sync J-1
-- [ ] STEP 6 : bascule de l'ip du serveur nouveau (dit NEPTUNE2) sur l'ancienne ip du serveur actuel (dit NEPTUNE2)
+- [ ] STEP 6 : Bascule
 - [ ] STEP 7 : Phase de surveillance
-- [ ] STEP 8 : shutdown de NEPTUNE
+- [ ] STEP 8 : Shutdown de NEPTUNE
 
 ## STEP1 : Préparation Serveur
 - [x] install debian (fm)
@@ -36,7 +36,7 @@ On veut migrer :
 * [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/ConfigurationServeur
 * [x] Ajustements conf svn :
   * [x] suppression du post-commit hook pour le bot cia (cause des lenteurs en commit)
-* Ajustements conf apache
+* [x] Ajustements conf apache
   * [x] copie de la conf apache de dev dans sites-available
   * [x] a2ensite dev.virtual-loup-de-mer.org
   * [x] apt-get install apache2
@@ -56,7 +56,9 @@ On veut migrer :
 * [x] Test import trac avec trac2github
   * ... mais pb de dispositif anti-abuse
   * A ajuster (tempo de 4 secondes + bugfix sur les commentaires)
-* [x] Association des comptes des membres de vlm au projet Phille, FM, Sbs, spf, pzia... to be continued...
+* [x] Association des comptes des membres de vlm au projet: 
+  * [x] Owners : Phille, FM, Sbs, spf, pzia
+  * [x] Dev : Stephpen, Maitai ... to be continued
 * [x] Conversion des pages wiki trac en markdown avec un peu d'aide du gist https://gist.github.com/somebox/619537
 * [x] Import Github avec les auteurs (on ne touche plus à rien)
 * [x] Test import wiki dans projet test
@@ -93,11 +95,12 @@ On veut migrer :
 * [x] Installation client mail `apt-get install mailutils`
 * [x] Reconfiguration exim `dpkg-reconfigure exim4`
 * [x] Curl pour les notifications twitter et facebook `apt-get install curl php5-curl`
-* [ ] Mettre à jour Installation.md sur le wiki et le copier dans INSTALL
+* [x] Mettre à jour Installation.md sur le wiki et le copier dans INSTALL
 
-###Vérifier la configuration
+### Vérifier la configuration
 * [ ] Comparer les fichiers de ~/conf entre les 2 serveurs
 * [ ] Comparer le tuning apache
+* [x] Taille des fichiers gribs sur Neptune 2 vs Neptune 1
 
 ### Le cas histpos : test de stratégie
 * [x] Ajuster taille fs #770 de mysql
@@ -107,7 +110,7 @@ On veut migrer :
 * [x] Désactiver les logs binaires
 * [x] Créer histpos vide 
 
-    CREATE TABLE histpos (
+    CREATE TABLE histpos_tmp (
       `time` bigint(20) DEFAULT NULL,
       `long` double DEFAULT NULL,
       `lat` double DEFAULT NULL,
@@ -122,7 +125,7 @@ On veut migrer :
     scp vlm@v-l-m.org:/home/vlm/vlmcode/base/scripts/vlmdump-history.sql.gz ./
     ./importdump.sh vlmdump-history.sql.gz
 
-* [x] réactiver les logs binaires
+* [x] Réactiver les logs binaires
 
 ## STEP4 : TESTS, TESTS, TESTS
 * [x] Test d'import de course depuis testing @Phille @Sbsrouteur
@@ -143,43 +146,43 @@ On veut migrer :
 ## STEP5 : Bascule à blanc J-1 et préparation
 
 ###Bascule à blanc
-* A traiter sous forme de scripts
-* [ ] Resync
-  * [ ] désactiver le dbclean ?
-  * [ ] sync history
-  * [ ] Sync cache
-  * [ ] sync alive
-* [ ] Check
-  * [ ] Taille des fichiers gribs sur Neptune 2 vs Neptune 1
+* ~/sync1.sh : 40"
   
-###Préparation
-* [ ] Sur Neptune1 :
-  * Renommer histpos en histpos2
-  * Recréer histpos vide
-  * Exporter histpos2
-* [ ] ? Backup serveur via sauvegarde hébergement @fm
+###Préparation Bascule
+* [x] Sur Neptune1 :
+  * [x] Renommer histpos en histpos2
+  * [x] Recréer histpos vide
+  * [x] Exporter histpos2
+* [x] Sur Neptune2 :
+  * [x] Arrêt des binary logs
+  * [x] Créer histpos2 vide
+  * [x] Importer les données Neptune1
+* [ ] Reboot du serveur NEPTUNE2 ?
+* [ ] ? Backup serveur via sauvegarde hébergement @fmicaux
+* [x] Backup des fichiers histpos historiques en local
+* [ ] Préparation bascule IP & DNS (TTL) @fmicaux & communication IP de l'ex Neptune à sbs & paparazzia
 
 ## STEP6 : BASCULE
-* [ ] Reboot du serveur NEPTUNE2
-* [ ] Arrêter les crons sur NEPTUNE et NEPTUNE2
-* [ ] Passer les instances VLM en maintenance sur les 2 serveurs **Début Indispo**
-* [ ] Sync finale
-  * [ ] Sync dump-alive
-  * [ ] Sync de l'historique des positions
-  * [ ] Sync gribs
-* [ ] Bascule IP
+###Amont
+
 * [ ] Changement des paramètres (réactivation des mails, etc...)
-* [ ] Redéploiement en terminant par site
-* [ ] Sortie de la maintenance pour NEPTUNE2 **Fin indispo**
-* [ ] Relance des crons
-* [ ] Test de publication news
+* [ ] Arrêter les crons sur NEPTUNE2
+* [ ] `DROP TABLE histpos;`
+* [ ] `RENAME TABLE histpos2 histpos;`
+###Au top !
+* [ ] Arrpeter les crons sur NEPTUNE1 **Début indispo**
+* [ ] ~/sync1.sh (1min)
+* [ ] Bascule IP (1min)
+* [ ] Relance des crons **Fin indispo**
+###Aval
+* [ ] Publication news "Changement du serveur terminé"
+* [ ] Remise des binary logs pour mysql
 * [ ] Annonce sur le forum
 
 ## STEP7 : Vérifications 
 * [ ] Vérifier la publication des news
 * [ ] Vérifier l'import de course la première fois
 * [ ] Vérifier les envois de mails
-Quoi surveiller d'autre ?
 
 ##STEP 8 : The end
 * [ ] Anonce sur le forum
@@ -189,3 +192,4 @@ Quoi surveiller d'autre ?
 * [ ] Installer awstats
 * [ ] Mieux utiliser les fonctions d'hébergement de github (utiliser un cname de dev.v-l-m.org vers leur hébergement)
 * [ ] Passage en gshhs 2.3.3 @stephpen #772
+* [ ] Passer en 0.25 pour les gribs #777
