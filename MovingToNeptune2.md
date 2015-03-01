@@ -11,7 +11,7 @@ On veut migrer :
 - [x] STEP 2 : environnement de dev
 - [ ] STEP 3 : installation from scratch du /home/vlm + copie base
 - [ ] STEP 4 : tests à réaliser
-- [ ] STEP 5 : sync J-1
+- [x] STEP 5 : sync J-1 (Bascule à blanc)
 - [ ] STEP 6 : Bascule
 - [ ] STEP 7 : Phase de surveillance
 - [ ] STEP 8 : Shutdown de NEPTUNE
