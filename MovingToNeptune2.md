@@ -1,4 +1,4 @@
-#Documentation et Todo-list pour migrer Neptune vers Neptune2
+Documentation et Todo-list pour migrer Neptune vers Neptune2
 
 ##Contexte
 On veut migrer :
@@ -8,7 +8,7 @@ On veut migrer :
 
 ##Stratégie de bascule
 - [x] STEP 1 : préparation du serveur NEPTUNE2
-- [ ] STEP 2 : environnement de dev
+- [x] STEP 2 : environnement de dev
 - [ ] STEP 3 : installation from scratch du /home/vlm + copie base
 - [ ] STEP 4 : tests à réaliser
 - [ ] STEP 5 : sync J-1
@@ -64,58 +64,99 @@ On veut migrer :
 * [x] Copier le MOVE dans trunk
 * [x] Importer les tickets+comments+milesones+tags dans le projet 'vlm' (NB : les assignee doivent exister dans le projet)
 * [x] Importer le wiki une fois le projet 'vlm' stabilisé
-* [ ] Convertir les fichiers INSTALL, README, etc... en .md
 * [x] Mettre en place bot irc #769
 * [x] Déplacer MOVE dans le wiki
 * [x] Faire le mail sur la mailing liste
 * [x] Bloquer les comptes du trac+svn sur Neptune 1
+* [x] Redirection vers github depuis Neptune1
 
 ###Redirections
 * [x] Créer une redirection de http://dev.v-l-m.org vers http://v-l-m.github.io/vlm/
 * [x] nettoyer le /home/dev + tar -cvf /root/dev.vlm.tar.gz /home/dev
-
-###Autres services de dev
-* [ ] Installer awstats
+* [x] Backup local du tar.gz for the record
 
 ## STEP3 : Installation VLM
+###Installation de base
 * [x] Relire : http://dev.virtual-loup-de-mer.org/vlm/wiki/installation
 * [x] Suivre la doc (en s'aidant de la conf /etc/ précédente) pour catcher les manques
-* [ ] Mettre à jour INSTALL en parallèle
-  * [x] Attention : faire un base/scripts/dump-alive.sh a une heure creuse et entre 2 runs principaux du moteur
+* [x] Attention : sur neptune1 faire un base/scripts/dump-alive.sh a une heure creuse et entre 2 runs principaux du moteur
 * [x] Ajuster le script de déploiement pour github (et le script install.sh)
 * [x] Modifier les références au site dev.v-l-m.org (Cf. #771)
-* [ ] Importer les clefs ssh pour l'user vlm
+* [x] Importer les clefs ssh pour l'user vlm depuis Neptun1
+* [x] Créer une clef pour l'user vlm@neptune2 `ssh-keygen -t rsa -C "vlm@v-l-m.org"` et l'autoriser dans vlm@neptune1
 * [x] Paramètrer neptune2 dans apache en plus des autres
-* [ ] Tester Sync histpos - Cf. #770
-  * [x] Ajuster taille fs #770
-  * [x] sur Neptune1 base/scripts/dump-history.sh (attention à l'espace disponible, il faut plusieurs Go)
-  * [ ] Désactiver les logs binaires, Importer le dump-history, réactiver les logs binaires
-* [ ] Comparer les fichiers de ~/conf entre les 2 serveurs
 * [x] Tester avec un client en changeant son /etc/hosts
-* [ ] Vérifier cohérence des gshhs vs .dat pour les tiles @stephpen #772
-* [x] Rsync archives gribs
+* [x] Prendre les gshhs de neptune1  `rsync -avz vlm@v-l-m.org:/home/vlm/vlmdatas/gshhs /home/vlm/vlmdatas/` et redéployer maps
+* [x] rsync archives gribs **FIXME : Doc or script**
 * [x] Vérifier le paramètrage du vhost grib.v-l-m.org
-* [ ] Vérifier le paramètrage des vhosts de cache
+* [x] Vérifier le paramètrage des vhosts de cache (cache, c1, c2, ...)
+* [x] Installation client mail `apt-get install mailutils`
+* [x] Reconfiguration exim `dpkg-reconfigure exim4`
+* [x] Curl pour les notifications twitter et facebook `apt-get install curl php5-curl`
+* [ ] Mettre à jour Installation.md sur le wiki et le copier dans INSTALL
+
+###Vérifier la configuration
+* [ ] Comparer les fichiers de ~/conf entre les 2 serveurs
+* [ ] Comparer le tuning apache
+
+### Le cas histpos : test de stratégie
+* [x] Ajuster taille fs #770 de mysql
+* [x] Sur Neptune1
+  * [x] Modifier le dump-history avec --no-create-info
+  * [x] `~/vlmcode/base/scripts/dump-history.sh` (attention à l'espace disponible, il faut plusieurs Go)
+* [x] Désactiver les logs binaires
+* [x] Créer histpos vide 
+
+    CREATE TABLE histpos (
+      `time` bigint(20) DEFAULT NULL,
+      `long` double DEFAULT NULL,
+      `lat` double DEFAULT NULL,
+      `idusers` int(11) NOT NULL DEFAULT '0',
+      `race` int(11) DEFAULT NULL,
+    KEY idu_race_time (`idusers`,`race`,`time`)
+    ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+
+* [x] Import données
+
+    cd ~/vlmcode/base/scripts
+    scp vlm@v-l-m.org:/home/vlm/vlmcode/base/scripts/vlmdump-history.sql.gz ./
+    ./importdump.sh vlmdump-history.sql.gz
+
+* [x] réactiver les logs binaires
 
 ## STEP4 : TESTS, TESTS, TESTS
-* [ ] Test d'import de course depuis testing @Phille @Sbsrouteur
-* [ ] Test de mails par @pzia
+* [x] Test d'import de course depuis testing @Phille @Sbsrouteur
+* [x] Test de mails par @pzia
 * [ ] Test de publication de news à faire par @pzia
+  * [x] Irc
+  * [x] Mail
+  * [ ] Twitter
+  * [ ] Facebook
 * [ ] Test des outils:
   * [ ] Frogtools
   * [ ] QtVlm @maitaivw
   * [ ] SbsRouteur @sbsrouteur
-  * [ ] MobiVLM
+  * [ ] MobiVLM (pas sur que ce soit possible)
+  * [x] Jvlm avec tiles locaux @paparazzia
   * [ ] Autres ?
 
-## STEP5 : Sync J-1
+## STEP5 : Bascule à blanc J-1 et préparation
 
-(permettra de documenter ce qu'il y a faire comme sync "just in time")
+###Bascule à blanc
+* A traiter sous forme de scripts
 * [ ] Resync
   * [ ] désactiver le dbclean ?
-  * [ ] alive et history
+  * [ ] sync history
+  * [ ] Sync cache
+  * [ ] sync alive
 * [ ] Check
-  * Taille des fichiers gribs sur Neptune 2 vs Neptune 1
+  * [ ] Taille des fichiers gribs sur Neptune 2 vs Neptune 1
+  
+###Préparation
+* [ ] Sur Neptune1 :
+  * Renommer histpos en histpos2
+  * Recréer histpos vide
+  * Exporter histpos2
 * [ ] ? Backup serveur via sauvegarde hébergement @fm
 
 ## STEP6 : BASCULE
@@ -134,15 +175,17 @@ On veut migrer :
 * [ ] Test de publication news
 * [ ] Annonce sur le forum
 
-
-## STEP7 : 
+## STEP7 : Vérifications 
 * [ ] Vérifier la publication des news
 * [ ] Vérifier l'import de course la première fois
 * [ ] Vérifier les envois de mails
-* [ ] Import de course en réel
 Quoi surveiller d'autre ?
 
-##STEP 8
-* [ ] Anoncer sur le forum
+##STEP 8 : The end
+* [ ] Anonce sur le forum
 * [ ] Fin de Neptune (so long)
 
+##STEP 9 : Bonnus
+* [ ] Installer awstats
+* [ ] Mieux utiliser les fonctions d'hébergement de github (utiliser un cname de dev.v-l-m.org vers leur hébergement)
+* [ ] Passage en gshhs 2.3.3 @stephpen #772
