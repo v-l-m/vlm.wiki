@@ -98,7 +98,7 @@ On veut migrer :
 * [x] Mettre à jour Installation.md sur le wiki et le copier dans INSTALL
 
 ### Vérifier la configuration
-* [ ] Comparer les fichiers de ~/conf entre les 2 serveurs
+* [x] Comparer les fichiers de ~/conf entre les 2 serveurs
 * [ ] Comparer le tuning apache
 * [x] Taille des fichiers gribs sur Neptune 2 vs Neptune 1
 
