@@ -98,22 +98,24 @@ On veut migrer :
 * [x] Mettre à jour Installation.md sur le wiki et le copier dans INSTALL
 
 ### Vérifier la configuration
-* [x] Comparer les fichiers de ~/conf entre les 2 serveurs
-* [ ] Comparer le tuning /etc **FIXME: DOC**
-  * [x] Reprendre : `/etc/apache/disk_cache.conf`
+* [x] Comparer les fichiers de ~/conf entre les 2 serveurs et reporter dans hosting/conf pour améliorer les .dist
+* [x] Comparer le tuning /etc
+  * [x] Reprendre : `/etc/apache2/mods-available/disk_cache.conf`
+  * [*] Reprendre : `/etc/default/apache2`
   * [x] `apache.conf` :
-    Timeout     60
-    StartServers             10
-    Prefork MPM
-    MinSpareServers           5
-    MaxSpareServers          10
-    ServerLimit	            512
-    MaxClients              256
-    MaxRequestsPerChild     255
-  * [*] Reprendre : /etc/default/apache2
-  * ? difference  php.ini à expertiser (serialize_precision);gd.jpeg_ignore_warning = 0 
-  * [ ] /etc/sudoers
-* [ ] lancer sync1 depuis sync root en user vlm
+
+        Timeout     60
+
+        #Prefork MPM
+        StartServers             10
+        MinSpareServers           5
+        MaxSpareServers          10
+        ServerLimit	            512
+        MaxClients              256
+        MaxRequestsPerChild     255
+
+  * [ ] difference  php.ini à expertiser (serialize_precision - gd.jpeg_ignore_warning = 0) **FIXME: DOC**
+  * [x] /etc/sudoers
 * [ ] brancher 0.25 sur github
 * [ ] copier les scripts de sync dans sync/hosting?
 * [x] module status cleaning
@@ -147,11 +149,11 @@ On veut migrer :
 ## STEP4 : TESTS, TESTS, TESTS
 * [x] Test d'import de course depuis testing @Phille @Sbsrouteur
 * [x] Test de mails par @pzia
-* [ ] Test de publication de news à faire par @pzia
+* [x] Test de publication de news à faire par @pzia
   * [x] Irc
   * [x] Mail
   * [x] Twitter
-  * [ ] Facebook
+  * [x] Facebook
 * [ ] Test des outils:
   * [ ] Frogtools
   * [ ] QtVlm @maitaivw
