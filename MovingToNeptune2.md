@@ -100,6 +100,18 @@ On veut migrer :
 ### Vérifier la configuration
 * [x] Comparer les fichiers de ~/conf entre les 2 serveurs
 * [ ] Comparer le tuning apache
+* [ ] Verif modules php ?
+* lancer sync1 depuis sync root en user vlm
+
+* brancher 0.25 ?
+* copier les scripts de sync dans sync/hosting?
+* meld sur /etc ?
+* presync des positions à T-15 min
+- rename histpos2 to histpos3
+- rename histpos to histpos2
+- Recreate histpos
+- sync1
+* module status cleaning
 * [x] Taille des fichiers gribs sur Neptune 2 vs Neptune 1
 
 ### Le cas histpos : test de stratégie
@@ -160,15 +172,25 @@ On veut migrer :
 * [ ] Reboot du serveur NEPTUNE2 ?
 * [ ] ? Backup serveur via sauvegarde hébergement @fmicaux
 * [x] Backup des fichiers histpos historiques en local
-* [ ] Préparation bascule IP & DNS (TTL) @fmicaux & communication IP de l'ex Neptune à sbs & paparazzia
+* [ x] Préparation bascule IP & DNS (TTL) @fmicaux & communication IP de l'ex Neptune à sbs & paparazzia
+* [ ] Préparer les messages utilisateurs
+* [ ] ? Brancher la 0.25 et en conséquence le fichier conf_script
+* [ ] Prévoir de lancer ./sync1.sh depuis ./syncroot.sh en tant que vlm
+* [ ] diff des /etc ?
+* [ ] Neptune1 : modules_status cleaning.
 
 ## STEP6 : BASCULE
 ###Amont (avant 22h)
 * [ ] Changement des paramètres (réactivation des mails, etc...)
+* [ ] Presync des positions à T-15 min
+  * [ ] Neptune1 : Alterer temporairement `./base/scripts/dump-history.sh` pour histpos2
+  * [ ] Neptune1 : `RENAME TABLE histpos2 to histpos3;`
+  * [ ] Neptune1 : `RENAME TABLE histpos to histpos2; CREATE TABLE histpos like histpos2;`
+  * [ ] `./sync1.sh`
+  * [ ] Rétablir dump-history.sh pour histpos
 * [ ] Arrêter les crons sur NEPTUNE2
 * [ ] `DROP TABLE histpos;`
 * [ ] `RENAME TABLE histpos2 histpos;`
-
 ###Au top !
 * [ ] Stop les crons sur NEPTUNE1 **Début indispo**
 * [ ] `~/sync1.sh` (1min)
@@ -194,3 +216,5 @@ On veut migrer :
 * [ ] Mieux utiliser les fonctions d'hébergement de github (utiliser un cname de dev.v-l-m.org vers leur hébergement)
 * [ ] Passage en gshhs 2.3.3 @stephpen #772
 * [ ] Passer en 0.25 pour les gribs #777
+* [ ] Mettre mysql dans le sudoer de vlm
+* [ ] FTR : mettre les scripts de sync dans hosting/sync
