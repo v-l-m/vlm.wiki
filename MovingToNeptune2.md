@@ -10,9 +10,9 @@ On veut migrer :
 - [x] STEP 1 : préparation du serveur NEPTUNE2
 - [x] STEP 2 : environnement de dev
 - [x] STEP 3 : installation from scratch du /home/vlm + copie base
-- [ ] STEP 4 : tests à réaliser
+- [x] STEP 4 : tests à réaliser
 - [x] STEP 5 : sync J-1 (Bascule à blanc)
-- [ ] STEP 6 : Bascule
+- [x] STEP 6 : Bascule
 - [ ] STEP 7 : Phase de surveillance
 - [ ] STEP 8 : Shutdown de NEPTUNE
 
