@@ -172,7 +172,6 @@ On veut migrer :
   * [x] Arrêt des binary logs
   * [x] Créer histpos2 vide
   * [x] Importer les données Neptune1
-* [ ] Reboot du serveur NEPTUNE2 @fmicaux
 * [x] Backup des fichiers histpos historiques en local
 * [x] Préparation bascule IP & DNS (TTL) @fmicaux & communication IP de l'ex Neptune à sbs & paparazzia
 * [x] Préparer les messages utilisateurs
@@ -192,6 +191,7 @@ On veut migrer :
 * [x] Changement des paramètres (réactivation des mails, etc...)
 * [x] Arrêter les crons sur NEPTUNE2
 * [x] `DELETE FROM histpos;`
+
 ###Au top !
 * [x] Stop les crons sur NEPTUNE1 **Début indispo**
 * [x] `~/sync1.sh` (1min)
@@ -201,10 +201,10 @@ On veut migrer :
 * [x] `RENAME TABLE histpos histposnew; RENAME TABLE histpos2 histpos;`
 * [x] `INSERT INTO histpos SELECT * FROM histposnew;`
 
-
 ###Aval
 * [x] Publication news "Changement du serveur terminé" (sur le forum également)
 * [x] Annonce sur le forum
+* [x] Reboot du serveur NEPTUNE2 @fmicaux
 
 ## STEP7 : Vérifications 
 * [x] Vérifier la publication des news
@@ -224,5 +224,5 @@ On veut migrer :
 * [ ] FTR : mettre les scripts de sync dans hosting/sync
 * [ ] Reprendre les points restants de la doc 
   * [ ] difference  php.ini à expertiser (serialize_precision - gd.jpeg_ignore_warning = 0)
-  * [ ] copier les scripts de sync dans sync/hosting?
-* [ ] Release "Stick Lips Reloaded" sur la branche 0.25
+  * [x] copier les scripts de sync dans sync/hosting?
+* [x] Release "Stick Lips Reloaded" sur la branche 0.25
