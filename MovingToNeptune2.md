@@ -151,11 +151,11 @@ On veut migrer :
   * [x] Mail
   * [x] Twitter
   * [x] Facebook
-* [ ] Test des outils:
-  * [ ] Frogtools
-  * [ ] QtVlm @maitaivw
-  * [ ] SbsRouteur @sbsrouteur
-  * [ ] MobiVLM (pas sur que ce soit possible)
+* [x] Test des outils:
+  * [x] Frogtools
+  * [x] QtVlm @maitaivw
+  * [x] SbsRouteur @sbsrouteur
+  * [x] MobiVLM (pas sur que ce soit possible)
   * [x] Jvlm avec tiles locaux @paparazzia
 
 ## STEP5 : Bascule à blanc J-1 et préparation
@@ -173,7 +173,6 @@ On veut migrer :
   * [x] Créer histpos2 vide
   * [x] Importer les données Neptune1
 * [ ] Reboot du serveur NEPTUNE2 @fmicaux
-* [ ] Backup serveur via sauvegarde hébergement @fmicaux
 * [x] Backup des fichiers histpos historiques en local
 * [x] Préparation bascule IP & DNS (TTL) @fmicaux & communication IP de l'ex Neptune à sbs & paparazzia
 * [x] Préparer les messages utilisateurs
@@ -190,38 +189,38 @@ On veut migrer :
   * [x] Neptune1 : `RENAME TABLE histpos to histpos2; CREATE TABLE histpos like histpos2;`
   * [x] `./sync1.sh`
   * [x] Neptune1 : Rétablir dump-history.sh pour histpos
-* [ ] Changement des paramètres (réactivation des mails, etc...)
-* [ ] Arrêter les crons sur NEPTUNE2
-* [ ] `DELETE FROM histpos;`
+* [x] Changement des paramètres (réactivation des mails, etc...)
+* [x] Arrêter les crons sur NEPTUNE2
+* [x] `DELETE FROM histpos;`
 ###Au top !
-* [ ] Stop les crons sur NEPTUNE1 **Début indispo**
-* [ ] `~/sync1.sh` (1min)
-* [ ] Bascule IP (1min)
-* [ ] (en root) `~/syncroot.sh` (Remise des binary logs pour mysql et mysql restart et apache restart)
-* [ ] Relance des crons **Fin indispo**
-* [ ] `RENAME TABLE histpos histposnew; RENAME TABLE histpos2 histpos;`
-* [ ] `INSERT INTO histpos SELECT * FROM histposnew;`
+* [x] Stop les crons sur NEPTUNE1 **Début indispo**
+* [x] `~/sync1.sh` (1min)
+* [x] Bascule IP (1min)
+* [x] (en root) `~/syncroot.sh` (Remise des binary logs pour mysql et mysql restart et apache restart)
+* [x] Relance des crons **Fin indispo**
+* [x] `RENAME TABLE histpos histposnew; RENAME TABLE histpos2 histpos;`
+* [x] `INSERT INTO histpos SELECT * FROM histposnew;`
 
 
 ###Aval
-* [ ] Publication news "Changement du serveur terminé"
-* [ ] Annonce sur le forum
+* [x] Publication news "Changement du serveur terminé" (sur le forum également)
+* [x] Annonce sur le forum
 
 ## STEP7 : Vérifications 
-* [ ] Vérifier la publication des news
-* [ ] Vérifier l'import de course la première fois
-* [ ] Vérifier les envois de mails
+* [x] Vérifier la publication des news
+* [ ] Vérifier l'import de course la première fois @Phille
+* [x] Vérifier les envois de mails
 
-##STEP 8 : The end
+##STEP 8 : The end (J+7)
 * [ ] Anonce sur le forum
 * [ ] Fin de Neptune (so long)
 
 ##STEP 9 : Bonus
 * [ ] Installer awstats
+* [ ] mettre en place les sauvegardes rsync
 * [ ] Mieux utiliser les fonctions d'hébergement de github (utiliser un cname de dev.v-l-m.org vers leur hébergement)
 * [ ] Passage en gshhs 2.3.3 @stephpen #772
 * [ ] Passer en 0.25 pour les gribs #777
-* [ ] Mettre mysql dans le sudoer de vlm
 * [ ] FTR : mettre les scripts de sync dans hosting/sync
 * [ ] Reprendre les points restants de la doc 
   * [ ] difference  php.ini à expertiser (serialize_precision - gd.jpeg_ignore_warning = 0)
