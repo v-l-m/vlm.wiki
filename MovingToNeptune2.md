@@ -72,7 +72,7 @@ On veut migrer :
 * [x] Bloquer les comptes du trac+svn sur Neptune 1
 * [x] Redirection vers github depuis Neptune1
 
-###Redirections
+###Redirections et backups
 * [x] Créer une redirection de http://dev.v-l-m.org vers http://v-l-m.github.io/vlm/
 * [x] nettoyer le /home/dev + tar -cvf /root/dev.vlm.tar.gz /home/dev
 * [x] Backup local du tar.gz for the record
@@ -99,19 +99,24 @@ On veut migrer :
 
 ### Vérifier la configuration
 * [x] Comparer les fichiers de ~/conf entre les 2 serveurs
-* [ ] Comparer le tuning apache
-* [ ] Verif modules php ?
-* lancer sync1 depuis sync root en user vlm
-
-* brancher 0.25 ?
-* copier les scripts de sync dans sync/hosting?
-* meld sur /etc ?
-* presync des positions à T-15 min
-- rename histpos2 to histpos3
-- rename histpos to histpos2
-- Recreate histpos
-- sync1
-* module status cleaning
+* [ ] Comparer le tuning /etc **FIXME: DOC**
+  * [x] Reprendre : `/etc/apache/disk_cache.conf`
+  * [x] `apache.conf` :
+    Timeout     60
+    StartServers             10
+    Prefork MPM
+    MinSpareServers           5
+    MaxSpareServers          10
+    ServerLimit	            512
+    MaxClients              256
+    MaxRequestsPerChild     255
+  * [*] Reprendre : /etc/default/apache2
+  * ? difference  php.ini à expertiser (serialize_precision);gd.jpeg_ignore_warning = 0 
+  * [ ] /etc/sudoers
+* [ ] lancer sync1 depuis sync root en user vlm
+* [ ] brancher 0.25 sur github
+* [ ] copier les scripts de sync dans sync/hosting?
+* [x] module status cleaning
 * [x] Taille des fichiers gribs sur Neptune 2 vs Neptune 1
 
 ### Le cas histpos : test de stratégie
@@ -145,7 +150,7 @@ On veut migrer :
 * [ ] Test de publication de news à faire par @pzia
   * [x] Irc
   * [x] Mail
-  * [ ] Twitter
+  * [x] Twitter
   * [ ] Facebook
 * [ ] Test des outils:
   * [ ] Frogtools
@@ -169,15 +174,13 @@ On veut migrer :
   * [x] Arrêt des binary logs
   * [x] Créer histpos2 vide
   * [x] Importer les données Neptune1
-* [ ] Reboot du serveur NEPTUNE2 ?
-* [ ] ? Backup serveur via sauvegarde hébergement @fmicaux
+* [ ] Reboot du serveur NEPTUNE2 @fmicaux
+* [ ] Backup serveur via sauvegarde hébergement @fmicaux
 * [x] Backup des fichiers histpos historiques en local
-* [ x] Préparation bascule IP & DNS (TTL) @fmicaux & communication IP de l'ex Neptune à sbs & paparazzia
-* [ ] Préparer les messages utilisateurs
-* [ ] ? Brancher la 0.25 et en conséquence le fichier conf_script
-* [ ] Prévoir de lancer ./sync1.sh depuis ./syncroot.sh en tant que vlm
-* [ ] diff des /etc ?
-* [ ] Neptune1 : modules_status cleaning.
+* [x] Préparation bascule IP & DNS (TTL) @fmicaux & communication IP de l'ex Neptune à sbs & paparazzia
+* [x] Préparer les messages utilisateurs
+* [x] Neptune1 : modules_status cleaning.
+* [ ] Brancher la 0.25 et en conséquence le fichier conf_script
 
 ## STEP6 : BASCULE
 ###Amont (avant 22h)
@@ -187,7 +190,7 @@ On veut migrer :
   * [ ] Neptune1 : `RENAME TABLE histpos2 to histpos3;`
   * [ ] Neptune1 : `RENAME TABLE histpos to histpos2; CREATE TABLE histpos like histpos2;`
   * [ ] `./sync1.sh`
-  * [ ] Rétablir dump-history.sh pour histpos
+  * [ ] Neptune1 : Rétablir dump-history.sh pour histpos
 * [ ] Arrêter les crons sur NEPTUNE2
 * [ ] `DROP TABLE histpos;`
 * [ ] `RENAME TABLE histpos2 histpos;`
@@ -218,3 +221,5 @@ On veut migrer :
 * [ ] Passer en 0.25 pour les gribs #777
 * [ ] Mettre mysql dans le sudoer de vlm
 * [ ] FTR : mettre les scripts de sync dans hosting/sync
+* [ ] Reprendre les points restants de la doc plus haut **FIXME: DOC**
+* [ ] Release "Stick Lips Reloaded"
