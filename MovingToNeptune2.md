@@ -9,7 +9,7 @@ On veut migrer :
 ##Stratégie de bascule
 - [x] STEP 1 : préparation du serveur NEPTUNE2
 - [x] STEP 2 : environnement de dev
-- [ ] STEP 3 : installation from scratch du /home/vlm + copie base
+- [x] STEP 3 : installation from scratch du /home/vlm + copie base
 - [ ] STEP 4 : tests à réaliser
 - [x] STEP 5 : sync J-1 (Bascule à blanc)
 - [ ] STEP 6 : Bascule
@@ -101,7 +101,7 @@ On veut migrer :
 * [x] Comparer les fichiers de ~/conf entre les 2 serveurs et reporter dans hosting/conf pour améliorer les .dist
 * [x] Comparer le tuning /etc
   * [x] Reprendre : `/etc/apache2/mods-available/disk_cache.conf`
-  * [*] Reprendre : `/etc/default/apache2`
+  * [x] Reprendre : `/etc/default/apache2`
   * [x] `apache.conf` :
 
         Timeout     60
@@ -114,10 +114,7 @@ On veut migrer :
         MaxClients              256
         MaxRequestsPerChild     255
 
-  * [ ] difference  php.ini à expertiser (serialize_precision - gd.jpeg_ignore_warning = 0) **FIXME: DOC**
   * [x] /etc/sudoers
-* [ ] brancher 0.25 sur github
-* [ ] copier les scripts de sync dans sync/hosting?
 * [x] module status cleaning
 * [x] Taille des fichiers gribs sur Neptune 2 vs Neptune 1
 
@@ -160,7 +157,6 @@ On veut migrer :
   * [ ] SbsRouteur @sbsrouteur
   * [ ] MobiVLM (pas sur que ce soit possible)
   * [x] Jvlm avec tiles locaux @paparazzia
-  * [ ] Autres ?
 
 ## STEP5 : Bascule à blanc J-1 et préparation
 
@@ -182,26 +178,30 @@ On veut migrer :
 * [x] Préparation bascule IP & DNS (TTL) @fmicaux & communication IP de l'ex Neptune à sbs & paparazzia
 * [x] Préparer les messages utilisateurs
 * [x] Neptune1 : modules_status cleaning.
-* [ ] Brancher la 0.25 et en conséquence le fichier conf_script
+* [x] Release notes
+* [x] Brancher la 0.25 et en conséquence le fichier conf_script
+
 
 ## STEP6 : BASCULE
 ###Amont (avant 22h)
+* [x] Presync des positions à T-15 min
+  * [x] Neptune1 : Alterer temporairement `./base/scripts/dump-history.sh` pour histpos2
+  * [x] Neptune1 : `RENAME TABLE histpos2 to histpos3;`
+  * [x] Neptune1 : `RENAME TABLE histpos to histpos2; CREATE TABLE histpos like histpos2;`
+  * [x] `./sync1.sh`
+  * [x] Neptune1 : Rétablir dump-history.sh pour histpos
 * [ ] Changement des paramètres (réactivation des mails, etc...)
-* [ ] Presync des positions à T-15 min
-  * [ ] Neptune1 : Alterer temporairement `./base/scripts/dump-history.sh` pour histpos2
-  * [ ] Neptune1 : `RENAME TABLE histpos2 to histpos3;`
-  * [ ] Neptune1 : `RENAME TABLE histpos to histpos2; CREATE TABLE histpos like histpos2;`
-  * [ ] `./sync1.sh`
-  * [ ] Neptune1 : Rétablir dump-history.sh pour histpos
 * [ ] Arrêter les crons sur NEPTUNE2
-* [ ] `DROP TABLE histpos;`
-* [ ] `RENAME TABLE histpos2 histpos;`
+* [ ] `DELETE FROM histpos;`
 ###Au top !
 * [ ] Stop les crons sur NEPTUNE1 **Début indispo**
 * [ ] `~/sync1.sh` (1min)
 * [ ] Bascule IP (1min)
 * [ ] (en root) `~/syncroot.sh` (Remise des binary logs pour mysql et mysql restart et apache restart)
 * [ ] Relance des crons **Fin indispo**
+* [ ] `RENAME TABLE histpos histposnew; RENAME TABLE histpos2 histpos;`
+* [ ] `INSERT INTO histpos SELECT * FROM histposnew;`
+
 
 ###Aval
 * [ ] Publication news "Changement du serveur terminé"
@@ -223,5 +223,7 @@ On veut migrer :
 * [ ] Passer en 0.25 pour les gribs #777
 * [ ] Mettre mysql dans le sudoer de vlm
 * [ ] FTR : mettre les scripts de sync dans hosting/sync
-* [ ] Reprendre les points restants de la doc plus haut **FIXME: DOC**
-* [ ] Release "Stick Lips Reloaded"
+* [ ] Reprendre les points restants de la doc 
+  * [ ] difference  php.ini à expertiser (serialize_precision - gd.jpeg_ignore_warning = 0)
+  * [ ] copier les scripts de sync dans sync/hosting?
+* [ ] Release "Stick Lips Reloaded" sur la branche 0.25
