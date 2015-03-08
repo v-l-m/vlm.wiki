@@ -15,7 +15,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 
 ##Work in progress
 
-Les travaux en cours pour déplacer Neptune vers Neptune2 sont tracés là : [[Déménagement vers Neptune2|MovingToNeptune2]]
+Préparation de la release 0.26 [[ici|Releasing0.26]]
 
 #Plongez dans le code
 
