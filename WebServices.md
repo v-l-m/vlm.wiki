@@ -1,4 +1,4 @@
-Webservices offerts par Vlm.
+#Webservices offerts par Vlm.
 
 * Les webservices travaillent avant tout en json. 
    * Le format texte est gardé pour la compatibilité provisoirement mais *n'est pas garanti*.
@@ -14,39 +14,43 @@ A partir de la version 0.14 de VLM, l'authentification sur un login par joueur (
 * Ce switch est persistant, c'est à dire qu'il n'a pas besoin d'être réitéré pour une série d'appel de webservices concernant le même bateau.
 * A noter que l'usage des ws est étendu à tous les bateaux *manageable* par le joueur (c'est à dire également ceux pour lesquels il a le droit de boatsitting).
 
+# Ws Racines.
+
 NB: la création de WS racines n'est pas recommandé, et est même découragé.
 
-# login.php
+## login.php
 
 Permet de se logguer en mode applicatif & http (ne fait rien d'autre)
 
-# logout.php
+## logout.php
 
 Déconection et suppression de la session. Il faut passer "test" en username et "ko" en password.
 
-# boatinfo.php
+## boatinfo.php
 
 Web service historiquement appellé getinfo. Le paramètre *select_idu* est obligatoire pour ce webservices pour éviter des confusions historiques.
 
-# polarlist.php
+## polarlist.php
 
 Renvoie la liste de toutes les polaires chargées dans VLM.
 
-# raceinfo.php
+## raceinfo.php
 
 Renvoie toutes les infos sur la définition d'une course
 
-# Autres
+## Autres
 
 * windinfo (NE PLUS UTILISER)
- 
-# boatinfo/prefs.php
+
+# boatinfo /
+
+## boatinfo/prefs.php
 
 Donne la pref correspondante à un joueur. paramètres :
 * idu
 * prefs
 
-# boatinfo/tracks.php
+## boatinfo/tracks.php
 
 Donne les dernières traces pour un idu donné. Paramètres :
 
@@ -55,14 +59,16 @@ Donne les dernières traces pour un idu donné. Paramètres :
 * (optionnel) starttime
 * (optionnel) endtime
 
-Voir la page [wiki:webservices_tracks les webservices autour des tracks]
+Voir la page [[les webservices autour des tracks|WebServicesTracks]]
 
-# realinfo/profile.php
+# realinfo /
+
+## realinfo/profile.php
 
 * arguments : idreals = id du réel tel que renvoyé par raceinfo/reals.php
 * renvoie les infos disponibles sur le réel, dans un array 'profile'
 
-# realinfo/tracks.php
+## realinfo/tracks.php
 
 Donne les dernières traces pour un idu donné. Paramètres :
 
@@ -71,29 +77,34 @@ Donne les dernières traces pour un idu donné. Paramètres :
 * (optionnel) starttime
 * (optionnel) endtime
 
-# playerinfo/profile.php
+# playerinfo /
+
+## playerinfo/profile.php
 
 Renvoie le profile d'un joueur
 
-# playerinfo/fleet.php & fleet_private.php
+## playerinfo/fleet.php & fleet_private.php
 
 Le WS de gestion de la flotte d'un joueur est défini à la page [wiki:Gestion_flotte_joueur Gestion flotte joueur]
 
-# raceinfo/list.php
+# raceinfo /
+
+## raceinfo/list.php
 
 Liste des courses
 
-# raceinfo/ranking.php
+## raceinfo/ranking.php
 
-# raceinfo/results.php
+## raceinfo/results.php
 
-# raceinfo/reals.php
+## raceinfo/reals.php
 
 * arguments : idr = numérique entier > 0 représentant le numéro de la course.
 * retour : une liste de réels dans le champ 'reals', avec en prime la date de la dernière mise à jour des tracks
 
- # envoyer une instruction
+# boatsetup /
 
+## généralités
 * requête http vers */ws/boatsetup/<sujet_verb>.php*
 * <sujet_verb> permet de choisir l'action parmi : (*pilot_set_', '''target_set''', '''pilototo_add''', '''pilototo_delete''', '''pilototo_update''', '''prefs_set''','_race_subscribe*)
 * paramètre unique en POST : *parms* un dictionnaire json
@@ -106,44 +117,45 @@ Liste des courses
 	
 	parms=%7B%22taskid%22%3A98254%2C%20%22pim%22%3A2%2C%22pip%22%3A123%2C%22debug%22%3Atrue%2C%22tasktime%22%3A1324567890%2C%22idu%22%3A10548%7D
 	
-
  _Il ne faut bien sur pas URLencoder le parms=, sinon le = devient un %3B et la requete ne passe pas_
 
- # liste des clefs disponibles pour le dictionnaire parms  pour les verbs *pilot_set_', '''target_set''', '''pilototo_add''', '''pilototo_delete''', '''pilototo_update''', '_prefs_set*
+## liste des clefs disponibles
+
+  Pour le dictionnaire parms pour les verbs *pilot_set_', '''target_set''', '''pilototo_add''', '''pilototo_delete''', '''pilototo_update''', '_prefs_set*
   * idu : int (id du boat loggué, pour être sur qu'un programme tiers n'envoie pas un ordre sur un bateau non désiré)
-   * obligatoire
+    * obligatoire
   * pim : int
-   * obligatoire pour boat, pilototo_add, pilototo_update
+    * obligatoire pour boat, pilototo_add, pilototo_update
   * pip :
-   * float (hdg pour le pim=1, twa pour pim=2) (obligatoire pour action=boat)
-   * dict (pour pim = 3, 4, 5) (optionnel pour action=boat, obligatoire pour target, pilototo_add et _update)
-    * targetlat : float (obligatoire)
-    * targetlong : float (obligatoire)
-    * targetandhdg float (optionnel)
+    * float (hdg pour le pim=1, twa pour pim=2) (obligatoire pour action=boat)
+    * dict (pour pim = 3, 4, 5) (optionnel pour action=boat, obligatoire pour target, pilototo_add et _update)
+      * targetlat : float (obligatoire)
+      * targetlong : float (obligatoire)
+      * targetandhdg float (optionnel)
   * tasktime : int
-   * obligatoire pour pilototo_add et _update
+    * obligatoire pour pilototo_add et _update
   * taskid : int   * optionnel pour pilototo_update
-   * obligatoire pour pilototo_delete et pilototo_update
+    * obligatoire pour pilototo_delete et pilototo_update
   * prefs : dictionnaire (key => value)
-   * obligatoire pour l'action "prefs"
+    * obligatoire pour l'action "prefs"
   * debug : boolean, optionnel
 
-# Engagement en course (verb race_subscribe)
+## Engagement en course (verb race_subscribe)
 
 Fournir les deux paramètres suivants tous les deux obligatoires:
   * idu : (int) L'idu du boat à engager
   * idr : (string) L'Id de la course à laquelle engager le bateau 
 
-# Bonnes pratiques
+## Bonnes pratiques
 
 * le paramètre debug = true listé dans les exemples ou plus haut ne doit être utilisé que lors de la mise au point ou en cas de bug.
 * User-agent : Voir plus haut dans *Format*
 
-# Exemples
+## Exemples
 
 *NB: Ces exemples sont des exemples de test (utilisation du GET sans urlencodage et du mode debug). Il faut utiliser le POST sans debug (voir plus haut) en production.*
 
-## Définition du mode de navigation
+### Définition du mode de navigation
 * MAJ WP ET PIM3
 	
 	/ws/boatsetup/pilot_set.php?parms={"pim":3,"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}
@@ -166,7 +178,7 @@ Fournir les deux paramètres suivants tous les deux obligatoires:
 	/ws/boatsetup/pilot_set.php?parms={"pim":5,"idu":10573}
 	
 
-## Définition du WP
+### Définition du WP
 
 * MAJ WP UNIQUEMENT
 	
@@ -174,7 +186,7 @@ Fournir les deux paramètres suivants tous les deux obligatoires:
 	
 
 
-## Configuration du Pilototo
+### Configuration du Pilototo
 * PILOTOTO_ADD un pim3 et passage du WP
 	
 	/ws/boatsetup/pilototo_add.php?parms={"tasktime":1275307500,"pim":3,"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}
@@ -194,20 +206,20 @@ Fournir les deux paramètres suivants tous les deux obligatoires:
 
 * Vous pouvez obtenir la liste des ordres *après''' mise à jour en passant en outre le paramètre *"list_on_success":true
 
-## Gestion des préférences utilisateur sur le serveur
+### Gestion des préférences utilisateur sur le serveur
 
-### PREFS_SET
+#### PREFS_SET
 	
 	/ws/boatsetup/prefs_set.php?parms={"idu":9343, "prefs" : {"maparea" :  13}, "debug":true}
 	
 
-### PREFS_SET en switchant d'user
+#### PREFS_SET en switchant d'user
  
 	
 	/ws/boatsetup/prefs_set.php?select_idu=9343&parms={"idu":9343, "prefs" : {"maparea" :  13}, "debug":true}
 	
 
-### Liste des clefs
+#### Liste des clefs
    * mapOpponents : Type d'affichage des concurrents
 C'est une chaine, un des éléments de la liste suivante : myboat, my5opps, my10opps, meandtop10, mylist, all
    * mapLayers (carte fusionnée ou pas)
@@ -226,12 +238,14 @@ Il faut utiliser la virgule comme séparateur, sans espace.
    * mapDrawtextwp
    * mapCenter
    * mobiVlmDatas
-   * frogDatas
    * blocnote
    * color
    * theme
    * country
    * boatname
+   * frogDatas : la valeur peut dépasser 255 chars
+   * sbsrouteurDatas : la valeur peut dépasser 255 chars
+   * qtvlmDatas : la valeur peut dépasser 255 chars
 
 
 # serverinfo/translation.php
