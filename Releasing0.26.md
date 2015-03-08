@@ -16,7 +16,7 @@
 (une semaine avant)
 
 * [x] *Annoncer* / demander des tests fonctionnel ou de non régression par mail :
-  * destinataires : dev@listes.vlm.org (admins), vlm@vw.com (comité), developers@listes.vlm.org (dev d'outils)
+  * destinataires : dev@v-l-m.org (admins), vlm@v-l-m.org (comité), vlm-devel@googlegroups.com (devs)
   * penser à envoyer le lien vers la liste des tickets
   * éventuellement insister sur certains bugs qui nécessitent plus de tests.
   * toujours insister pour que l*'interface d'admin* soit testée
