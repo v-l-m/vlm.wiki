@@ -1,3 +1,19 @@
+# Historique
+
+* [[Release de la 0.13|releasing0.13]] *OK*
+* [[Release de la 0.14|releasing0.14]] *OK*
+* [[Release de la 0.15|releasing0.15]] *OK*
+* [[Release de la 0.16|releasing0.16]] *OK*
+* [[Release de la 0.17|releasing0.17]] *OK*
+* [[Release de la 0.19|releasing0.18]] *OK*
+* [[Release de la 0.19|releasing0.19]] *OK*
+* [[Release de la 0.20|releasing0.20]] *OK*
+* [[Release de la 0.21|releasing0.21]] *OK*
+* [[Release de la 0.22|releasing0.22]] *OK*
+* [[Release de la 0.23|releasing0.23]] *OK*
+* [[Release de la 0.24|releasing0.24]] *OK*
+* [[Release de la 0.26|releasing0.246]]
+
 # Préparation J-15
 
 * [ ] Dupliquer cette page en la renommant, et ajouter le lien d'historique (en cours) en bas de cette page.
@@ -16,7 +32,7 @@
 (une semaine avant)
 
 * [ ] *Annoncer* / demander des tests fonctionnel ou de non régression par mail :
-  * destinataires : dev@listes.vlm.org (admins), vlm@vw.com (comité), developers@listes.vlm.org (dev d'outils)
+  * destinataires : dev@v-l-m.org (admins), vlm@v-l-m.org (comité), vlm-devel@googlegroups.com (devs)
   * penser à envoyer le lien vers la liste des tickets
   * éventuellement insister sur certains bugs qui nécessitent plus de tests.
   * toujours insister pour que l*'interface d'admin* soit testée
@@ -67,15 +83,3 @@
 * [ ] Mettre à jour les [[chausses trappes|ReleaseHints]]
 * [ ] Mettre à jour cette page
 
-* [[Release de la 0.13|releasing0.13]] *OK*
-* [[Release de la 0.14|releasing0.14]] *OK*
-* [[Release de la 0.15|releasing0.15]] *OK*
-* [[Release de la 0.16|releasing0.16]] *OK*
-* [[Release de la 0.17|releasing0.17]] *OK*
-* [[Release de la 0.19|releasing0.18]] *OK*
-* [[Release de la 0.19|releasing0.19]] *OK*
-* [[Release de la 0.20|releasing0.20]] *OK*
-* [[Release de la 0.21|releasing0.21]] *OK*
-* [[Release de la 0.22|releasing0.22]] *OK*
-* [[Release de la 0.23|releasing0.23]] *OK*
-* [[Release de la 0.24|releasing0.24]] *OK*
