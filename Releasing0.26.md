@@ -6,8 +6,8 @@
   * utiliser [doodle](http://doodle.com) pour le sondage.
 * [x] Faire un premier tri dans les bugs qu'il est possible de corriger à court terme et les autres
 * [x] *Vérifier* que testing porte la dernière version du trunk
-* [x] *Nommer* le Milestone N+2 et le créer dans trac
-* [x] *Déclarer* la version correspondante au milestone dans trac
+* [x] *Nommer* le Milestone N+2 et le créer dans github
+* [x] *Déclarer* la version correspondante au milestone dans github
 * [x] Annoncer la date de release probable sur le forum
 * [ ] Créer la page dans le wiki utilisateur quand il y a des modifications importantes à venir. 
 
@@ -21,13 +21,13 @@
   * éventuellement insister sur certains bugs qui nécessitent plus de tests.
   * toujours insister pour que l*'interface d'admin* soit testée
 * [ ] *Demander* une mise à jour de la traduction sur le forum [http://www.virtual-winds.com/forum/index.php?showtopic=5830&view=getlastpost] en utilisants `./tests/check-translation.sh`
-* [ ] A chaque commit, vérifier que testing est à jour
+* [x] A chaque commit, vérifier que testing est à jour
 
 # Préproduction (RC2) J-1
 
 (A J-1 ou J-2)
 
-* [ ] *brancher* la nouvelle version en copiant depuis le trunk 
+* [x] *brancher* la nouvelle version en copiant depuis le trunk 
   * ne pas le faire trop tôt, au risque d'avoir a faire beaucoup de merge
   * penser à changer le site/version.txt après avoir branché
 * [ ] *basculer* alors testing sur cette nouvelle branche
