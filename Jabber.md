@@ -5,7 +5,7 @@
 ### Un peu d'historique
 VLM n'a pas de messagerie inter-joueur. La gestion des points de contacts a été basiquement mise en place depuis 2012, mais l'interaction reste très faible.
 Plusieurs raisons :
-- le site est vieux et peu dynamique, ce qui n'a pas favorisé l'apparition de fonction comme "contacter Untel par email" ou "via facebook"
+- le site est vieux et pas en html5 dynamique, ce qui n'a pas favorisé l'apparition de fonction comme "contacter Untel par email" ou "via facebook"
 - les joueurs recherchent un contact sur la base d'un concurrent dans une course
 - ils peuvent répugner à mettre à disposition leur id facebook ou mail perso
 - le contact souhaité relève beaucoup du papotage, de team-grouping. Quand il s'agit d'échanger au fond (stratégie de course), le mail trouve naturellement sa place
@@ -21,7 +21,8 @@ On veut :
 - éventuellement, permettre la gestion de message offline
 
 Dans les tickets :
-- #793
+- #793 : Chat interboat
+- #797 : Web service pour identifiants
 
 ## Documents de référence utilisés / lus
 - DNS : http://prosody.im/doc/dns
@@ -39,15 +40,15 @@ Dans les tickets :
 
 # Installation & configuration du serveur jabber
 ## Paramètres :
-- url pour le serveur jabber : telsat.v-l-m.org
+- url pour le serveur jabber : iridium.v-l-m.org
 - url pour les chats de groupes : vhf.v-l-m.org
 
 ## DNS
-- Configurer deux CNAME telsat et vhf vers v-l-m.org
+- Configurer deux CNAME iridium et vhf vers v-l-m.org
 - Ajouter la déclaration des services jabber
 
-    _xmpp-client._tcp.v-l-m.org 3600 IN SRV 10 100 5222 telsat.v-l-m.org.
-    _xmpp-server._tcp.v-l-m.org 3600 IN SRV 10 100 5269 telsat.v-l-m.org.
+    _xmpp-client._tcp.v-l-m.org 3600 IN SRV 10 100 5222 iridium.v-l-m.org.
+    _xmpp-server._tcp.v-l-m.org 3600 IN SRV 10 100 5269 iridium.v-l-m.org.
 
 ## PROSODY
 - apt-get install prosody
@@ -59,4 +60,7 @@ Dans les tickets :
 
 ## TODO
 - bosch : http://prosody.im/doc/setting_up_bosh  
-  
+- setting bosch proxy to :
+  - make cross domain easier
+  - fully working vlm with proxy
+    
