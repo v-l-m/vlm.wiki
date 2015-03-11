@@ -32,7 +32,9 @@ Dans les tickets :
 - MUC / Conference pour Prosody : http://prosody.im/doc/modules/mod_muc
 - bosch : http://prosody.im/doc/setting_up_bosh
 - https://code.google.com/p/prosody-modules/wiki/mod_auth_sql
-- conversejs : https://github.com/jcbrand/converse.js/releases
+- conversejs :
+  - https://github.com/jcbrand/converse.js/releases
+  - https://conversejs.org/docs/html/setup.html#an-xmpp-server
 - https://github.com/candy-chat/xmpp-prebind-php
 
 # Installation & configuration du serveur jabber
