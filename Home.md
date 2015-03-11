@@ -15,7 +15,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 
 ##Work in progress
 
-Préparation de la release 0.26 [[ici|Releasing0.26]]
+- Jabber : [[Jabber]]
 
 #Plongez dans le code
 
