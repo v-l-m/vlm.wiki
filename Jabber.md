@@ -1,0 +1,60 @@
+#Configuration server jabber pour vlm
+
+## Objectif
+
+### Un peu d'historique
+VLM n'a pas de messagerie inter-joueur. La gestion des points de contacts a été basiquement mise en place depuis 2012, mais l'interaction reste très faible.
+Plusieurs raisons :
+- le site est vieux et peu dynamique, ce qui n'a pas favorisé l'apparition de fonction comme "contacter Untel par email" ou "via facebook"
+- les joueurs recherchent un contact sur la base d'un concurrent dans une course
+- ils peuvent répugner à mettre à disposition leur id facebook ou mail perso
+- le contact souhaité relève beaucoup du papotage, de team-grouping. Quand il s'agit d'échanger au fond (stratégie de course), le mail trouve naturellement sa place
+- la taverne de virtual winds rempli une partie des fonctions en offrant une shootbox et des messages privés
+
+### Pourquoi un chat / une messagerie instantannée, cahier des charges
+
+On veut :
+- permettre aux joueurs de dialoguer en 1-to-1
+- permettre aux joueurs de dialoguer autour d'une course (chat de groupe)
+- de manière transparente (connecté au site de vlm = connecté au chat)
+- en disposant des fonctions d'auto modération (bloquer un user par exemple)
+- éventuellement, permettre la gestion de message offline
+
+Dans les tickets :
+- #793
+
+## Documents de référence utilisés / lus
+- DNS : http://prosody.im/doc/dns
+- PROSODY / DEBIAN :
+  - https://wiki.debian.org/fr/InstallingProsody
+  - http://feeding.cloud.geek.nz/posts/running-your-own-xmpp-server-debian-ubuntu/
+  - https://code.google.com/p/prosody-modules/w/list
+- MUC / Conference pour Prosody : http://prosody.im/doc/modules/mod_muc
+- bosch : http://prosody.im/doc/setting_up_bosh
+- https://code.google.com/p/prosody-modules/wiki/mod_auth_sql
+- conversejs : https://github.com/jcbrand/converse.js/releases
+- https://github.com/candy-chat/xmpp-prebind-php
+
+# Installation & configuration du serveur jabber
+## Paramètres :
+- url pour le serveur jabber : telsat.v-l-m.org
+- url pour les chats de groupes : vhf.v-l-m.org
+
+## DNS
+- Configurer deux CNAME telsat et vhf vers v-l-m.org
+- Ajouter la déclaration des services jabber
+
+    _xmpp-client._tcp.v-l-m.org 3600 IN SRV 10 100 5222 telsat.v-l-m.org.
+    _xmpp-server._tcp.v-l-m.org 3600 IN SRV 10 100 5269 telsat.v-l-m.org.
+
+## PROSODY
+- apt-get install prosody
+	- https://wiki.debian.org/fr/InstallingProsody
+- verifier l'ouverture des ports :
+  - telnet v-l-m.org 5222
+- configurer le mode conference sur vhf.v-l-m.org
+  - http://prosody.im/doc/modules/mod_muc
+
+## TODO
+- bosch : http://prosody.im/doc/setting_up_bosh  
+  
