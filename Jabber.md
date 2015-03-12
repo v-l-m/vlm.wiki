@@ -15,12 +15,21 @@ Plusieurs raisons :
 
 On veut :
 - permettre aux joueurs de dialoguer en 1-to-1
-  - incidemment : pourvoir accompagner plus facilement les nouveaux arrivants.
+  - incidemment : pouvoir accompagner plus facilement les nouveaux arrivants.
+  - idéalement : par clic simple sur le ranking pour dialoguer avec un joueur
+  - à minima : en favorisant la recherche d'amis sur la base du boat ou du playername
 - permettre aux joueurs de dialoguer autour d'une course (chat de groupe)
-- de manière transparente (connecté au site de vlm = connecté au chat)
+  - idéalement : par clic simple en tête de ranking ou sur un icone à côté de ~id d'une course
+  - à minima en affichant la liste des "chat de groupe" disponibles.
+- de manière transparente (connecté au site de vlm = connecté au chat) (Cf. notion de prebind)
+  - idéalement de manière complètement transparente : le chat dans un outil est "cloné" en // dans le site et vice-versa (Cf. carbon)
 - en disposant des fonctions d'auto modération (bloquer un user par exemple)
-- éventuellement, permettre la gestion de message offline
-- éventuellement, faire une passerelle IRC (mod_ircd)
+  - idéalement en disposant pour les admins de fonction de modération plus globale
+- optionnellement,
+  - permettre la gestion de message offline (ou envoi par mail)
+  - faire une passerelle IRC (mod_ircd)
+  - intégrer avec les quicknews (broadcast aux utilisateurs connectés)
+  - en profiter pour gérer une image d'avatar (science fiction)
 
 Dans les tickets :
 - #669 : Client web jabber (conversejs ?)
@@ -70,6 +79,7 @@ Dans les tickets :
   - make cross domain easier
   - fully working vlm with proxy
 - prebind
+
 # TODO LATER
 * passerelle irc/jabber avec mod_ircd
 * intégration avec les quicks news 
