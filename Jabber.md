@@ -63,18 +63,29 @@ Dans les tickets :
 - configurer le mode conference sur vhf.v-l-m.org
   - http://prosody.im/doc/modules/mod_muc
 
-
-
 # TODO
 - bosch : http://prosody.im/doc/setting_up_bosh  
 - setting bosch proxy to :
   - make cross domain easier
   - fully working vlm with proxy
+- prebind
 # TODO LATER
 * passerelle irc/jabber avec mod_ircd
 * intégration avec les quicks news 
 * mod_server_status : pourquoi faire ?
 * Faire un /ws/jabber/ ?
 * adapter le module de mail offline pour utiliser l'email de contact du joueur
+* meilleure intégration vcard ?
+
+# Conversejs : Paramètrage à considérer :
+- allow_otr : False pour éviter les problèmes inter-clients ?
+- allow_registration : False (pour mémoire)
+- auto_list_rooms : True (pour afficher les chat rooms de races, notamment)
+- auto_subscribe : True (pour épargner un clic aux joueurs qui pourront toujours blacklister par la suite ?)
+- bosh_service_url : Obligatoire pour que ça marche
+- message_carbons : True pour permettre de chatter indifférement et en meme temps dans les outils et dans le site
+- prebind et prebind url : Pour maintenir la session
+- show_controlbox_by_default : A CREUSER
+- xhr_user_search et xhr_user_search_url : Pour avoir un annuaire des joueurs (ticket #798)
 
 
