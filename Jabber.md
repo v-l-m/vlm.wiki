@@ -27,6 +27,7 @@ Dans les tickets :
 - #793 : Chat interboat (Ticket maître : porte les commits du service jabber)
 - #797 : Web service pour identifiants
 - #798 : Web service de recherche de joueur
+- #799 : Url de prebind
 
 ## Documents de référence utilisés / lus
 - DNS : http://prosody.im/doc/dns
@@ -87,5 +88,6 @@ Dans les tickets :
 - prebind et prebind url : Pour maintenir la session
 - show_controlbox_by_default : A CREUSER
 - xhr_user_search et xhr_user_search_url : Pour avoir un annuaire des joueurs (ticket #798)
+
 
 
