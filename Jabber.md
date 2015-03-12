@@ -88,6 +88,5 @@ Dans les tickets :
 - prebind et prebind url : Pour maintenir la session
 - show_controlbox_by_default : A CREUSER
 - xhr_user_search et xhr_user_search_url : Pour avoir un annuaire des joueurs (ticket #798)
-
-
+- allow_logout (NOn documenté : nécessaire pour le prebinding)
 
