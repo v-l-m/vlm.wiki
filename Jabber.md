@@ -6,23 +6,27 @@
 VLM n'a pas de messagerie inter-joueur. La gestion des points de contacts a été basiquement mise en place depuis 2012, mais l'interaction reste très faible.
 Plusieurs raisons :
 - le site est vieux et pas en html5 dynamique, ce qui n'a pas favorisé l'apparition de fonction comme "contacter Untel par email" ou "via facebook"
-- les joueurs recherchent un contact sur la base d'un concurrent dans une course
+- les joueurs recherchent souvent un contact sur la base d'un concurrent dans une course
 - ils peuvent répugner à mettre à disposition leur id facebook ou mail perso
-- le contact souhaité relève beaucoup du papotage, de team-grouping. Quand il s'agit d'échanger au fond (stratégie de course), le mail trouve naturellement sa place
+- la conversation souhaité relève beaucoup du papotage, de team-grouping. Quand il s'agit d'échanger au fond (stratégie de course), le mail trouve naturellement sa place
 - la taverne de virtual winds rempli une partie des fonctions en offrant une shootbox et des messages privés
 
 ### Pourquoi un chat / une messagerie instantannée, cahier des charges
 
 On veut :
 - permettre aux joueurs de dialoguer en 1-to-1
+  - incidemment : pourvoir accompagner plus facilement les nouveaux arrivants.
 - permettre aux joueurs de dialoguer autour d'une course (chat de groupe)
 - de manière transparente (connecté au site de vlm = connecté au chat)
 - en disposant des fonctions d'auto modération (bloquer un user par exemple)
 - éventuellement, permettre la gestion de message offline
+- éventuellement, faire une passerelle IRC (mod_ircd)
 
 Dans les tickets :
-- #793 : Chat interboat
+- #669 : Client web jabber (conversejs ?)
+- #793 : Chat interboat (Ticket maître : porte les commits du service jabber)
 - #797 : Web service pour identifiants
+- #798 : Web service de recherche de joueur
 
 ## Documents de référence utilisés / lus
 - DNS : http://prosody.im/doc/dns
@@ -38,10 +42,11 @@ Dans les tickets :
   - https://conversejs.org/docs/html/setup.html#an-xmpp-server
 - https://github.com/candy-chat/xmpp-prebind-php
 
-# Installation & configuration du serveur jabber
+# Installation & configuration du serveur jabber #793
 ## Paramètres :
 - url pour le serveur jabber : iridium.v-l-m.org
 - url pour les chats de groupes : vhf.v-l-m.org
+- adaptation pour testing : iridium|vf.testing.v-l-m.org
 
 ## DNS
 - Configurer deux CNAME iridium et vhf vers v-l-m.org
@@ -58,9 +63,18 @@ Dans les tickets :
 - configurer le mode conference sur vhf.v-l-m.org
   - http://prosody.im/doc/modules/mod_muc
 
-## TODO
+
+
+# TODO
 - bosch : http://prosody.im/doc/setting_up_bosh  
 - setting bosch proxy to :
   - make cross domain easier
   - fully working vlm with proxy
-    
+# TODO LATER
+* passerelle irc/jabber avec mod_ircd
+* intégration avec les quicks news 
+* mod_server_status : pourquoi faire ?
+* Faire un /ws/jabber/ ?
+* adapter le module de mail offline pour utiliser l'email de contact du joueur
+
+
