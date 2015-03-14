@@ -66,19 +66,27 @@ Dans les tickets :
     _xmpp-server._tcp.v-l-m.org 3600 IN SRV 10 100 5269 iridium.v-l-m.org.
 
 ## PROSODY (exemple pour testing)
-- apt-get install prosody lua-dbi-mysql
-- openssl genrsa -out /etc/prosody/certs/ir.testing.v-lm.org.key 2048
-- openssl req -new -x509 -key /etc/prosody/certs/ir.testing.v-lm.org.key -out /etc/prosody/certs/ir.testing.v-l-m.org.cert -days 1095
-- cp /home/vlm/vlmcode/hosting/conf/jabber.v-l-m.org.cfg.lua.dist /etc/prosody/conf.avail/ir.testing.v-l-m.org.cfg.lua
+- `apt-get install prosody lua-dbi-mysql`
+- `openssl genrsa -out /etc/prosody/certs/ir.testing.v-lm.org.key 2048`
+- `openssl req -new -x509 -key /etc/prosody/certs/ir.testing.v-lm.org.key -out /etc/prosody/certs/ir.testing.v-l-m.org.cert -days 1095`
+- `cp /home/vlm/vlmcode/hosting/conf/jabber.v-l-m.org.cfg.lua.dist /etc/prosody/conf.avail/ir.testing.v-l-m.org.cfg.lua`
 - adapter les domaines
-- ln -sf /etc/prosody/conf.avail/ir.testing.v-l-m.org.cfg.lua /etc/prosody/conf.d/ir.testing.v-l-m.org.cfg.lua
-- cp /home/vlm/vlmcode/hosting/conf/prosody.cfg.lua.dist /etc/prosody/prosody.cfg.lua 
+- `ln -sf /etc/prosody/conf.avail/ir.testing.v-l-m.org.cfg.lua /etc/prosody/conf.d/ir.testing.v-l-m.org.cfg.lua`
+- `cp /home/vlm/vlmcode/hosting/conf/prosody.cfg.lua.dist /etc/prosody/prosody.cfg.lua`
 - adapter les domaines, et le mot de passe de mysql
-- /etc/init.d/prosody restart
+- `/etc/init.d/prosody restart`
   - (Optionnel : pour tester en mettant un storage=internal_plain plutôt que sql : `prosodyctl adduser pzia@ir.testing.v-l-m.org`)
 - verifier l'ouverture des ports : `telnet v-l-m.org 5222`
 - vérifier la présence du serveur bosh en allant à http://ir.testing.v-l-m.org:5280/http-bind
-- configurer le vhost apache (port 80) en copiant la conf
+- avtiver mod_proxy `a2enmod rewrite proxy proxy_http`
+- configurer le vhost apache (port 80) en copiant la conf dans le vhost vlm
+
+        #Uncomment to enable boch proxy
+        RewriteEngine On
+        RewriteRule /http-bind$ http://127.0.0.1:5280/http-bind [P]
+        <Proxy http://127.0.0.1>
+                Allow from all
+        </Proxy>
 
 # TODO
 - prebind
