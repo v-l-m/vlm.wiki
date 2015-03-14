@@ -67,8 +67,8 @@ Dans les tickets :
 
 ## PROSODY (exemple pour testing)
 - `apt-get install prosody lua-dbi-mysql`
-- `openssl genrsa -out /etc/prosody/certs/ir.testing.v-lm.org.key 2048`
-- `openssl req -new -x509 -key /etc/prosody/certs/ir.testing.v-lm.org.key -out /etc/prosody/certs/ir.testing.v-l-m.org.cert -days 1095`
+- `openssl genrsa -out /etc/prosody/certs/ir.testing.v-l-m.org.key 2048`
+- `openssl req -new -x509 -key /etc/prosody/certs/ir.testing.v-l-m.org.key -out /etc/prosody/certs/ir.testing.v-l-m.org.cert -days 1095`
 - `cp /home/vlm/vlmcode/hosting/conf/jabber.v-l-m.org.cfg.lua.dist /etc/prosody/conf.avail/ir.testing.v-l-m.org.cfg.lua`
 - adapter les domaines
 - `ln -sf /etc/prosody/conf.avail/ir.testing.v-l-m.org.cfg.lua /etc/prosody/conf.d/ir.testing.v-l-m.org.cfg.lua`
@@ -76,7 +76,7 @@ Dans les tickets :
 - adapter les domaines, et le mot de passe de mysql
 - `/etc/init.d/prosody restart`
   - (Optionnel : pour tester en mettant un storage=internal_plain plutôt que sql : `prosodyctl adduser pzia@ir.testing.v-l-m.org`)
-- verifier l'ouverture des ports : `telnet v-l-m.org 5222`
+- verifier l'ouverture des ports : `telnet testing.v-l-m.org 5222`
 - vérifier la présence du serveur bosh en allant à http://ir.testing.v-l-m.org:5280/http-bind
 - avtiver mod_proxy `a2enmod rewrite proxy proxy_http`
 - configurer le vhost apache (port 80) en copiant la conf dans le vhost vlm
