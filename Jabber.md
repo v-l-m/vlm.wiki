@@ -51,12 +51,14 @@ Dans les tickets :
   - https://github.com/jcbrand/converse.js/releases
   - https://conversejs.org/docs/html/setup.html#an-xmpp-server
 - https://github.com/candy-chat/xmpp-prebind-php
+- https://github.com/jappix/jappix/wiki/BoshServer
+- http://postblue.info/prosody-debian-wheezy/
 
 # Installation & configuration du serveur jabber #793
 ## Paramètres :
 - url pour le serveur jabber : iridium.v-l-m.org
-- url pour les chats de groupes : vhf.v-l-m.org
-- adaptation pour testing : ir|vhf.testing.v-l-m.org
+- url pour les chats de groupes : vhf.iridium.v-l-m.org
+- adaptation pour testing : ir|vhf.ir.testing.v-l-m.org
 
 ## DNS
 - Configurer deux CNAME iridium et vhf vers neptune2.v-l-m.org
@@ -65,8 +67,9 @@ Dans les tickets :
     _xmpp-client._tcp.v-l-m.org 3600 IN SRV 10 100 5222 iridium.v-l-m.org.
     _xmpp-server._tcp.v-l-m.org 3600 IN SRV 10 100 5269 iridium.v-l-m.org.
 
-## PROSODY (exemple pour testing)
-- `apt-get install prosody lua-dbi-mysql`
+## PROSODY 0.9 (exemple pour testing sur wheezy)
+- déclarer le dépôt prosody comme vu là : http://prosody.im/download/package_repository
+- `apt-get install prosody-0.9 lua-dbi-mysql lua-event lua-zlib`
 - `openssl genrsa -out /etc/prosody/certs/ir.testing.v-l-m.org.key 2048`
 - `openssl req -new -x509 -key /etc/prosody/certs/ir.testing.v-l-m.org.key -out /etc/prosody/certs/ir.testing.v-l-m.org.cert -days 1095`
 - `cp /home/vlm/vlmcode/hosting/conf/jabber.v-l-m.org.cfg.lua.dist /etc/prosody/conf.avail/ir.testing.v-l-m.org.cfg.lua`
@@ -75,39 +78,43 @@ Dans les tickets :
 - `cp /home/vlm/vlmcode/hosting/conf/prosody.cfg.lua.dist /etc/prosody/prosody.cfg.lua`
 - adapter les domaines, et le mot de passe de mysql
 - `/etc/init.d/prosody restart`
-  - (Optionnel : pour tester en mettant un storage=internal_plain plutôt que sql : `prosodyctl adduser pzia@ir.testing.v-l-m.org`)
 - verifier l'ouverture des ports : `telnet testing.v-l-m.org 5222`
-- vérifier la présence du serveur bosh en allant à http://ir.testing.v-l-m.org:5280/http-bind
-- avtiver mod_proxy `a2enmod rewrite proxy proxy_http`
-- configurer le vhost apache (port 80) en copiant la conf dans le vhost vlm
 
-        #Uncomment to enable boch proxy
-        RewriteEngine On
-        RewriteRule /http-bind$ http://127.0.0.1:5280/http-bind [P]
-        <Proxy http://127.0.0.1>
-                Allow from all
+## BOSH SERVER : PUNJAB
+- installation de punjab
+  - apt-get install python-twisted python-openssl
+  - `cd /opt/`
+  - `wget https://github.com/twonds/punjab/archive/master.zip`
+  - `unzip master.zip`
+  - `cd punjab-master/`
+  - `python setup.py install`
+  - ajouter le fichier `tac` si nécessaire : `nano punjab.tac`
+  - instancier punjab `twistd -y punjab.tac`
+- faire un proxy sur le port 80 pour bosh
+  - activer mod_proxy `a2enmod rewrite proxy proxy_http`
+  - configurer le vhost apache (port 80) en copiant la conf dans le vhost vlm
+
+        <Location /http-bind >
+            ProxyPass  http://ir.testing.v-l-m.org:5280/http-bind/
+            ProxyPassReverse  http://ir.testing.v-l-m.org:5280/http-bind/
+            Header set Access-Control-Allow-Origin "*"
+        </Location>
+
+        <Proxy *>
+          Order Allow,Deny
+          Allow from all
         </Proxy>
 
-# TODO
-- prebind
+# PREBINDING
+- tout est déjà dans le code avec site/xmpp-pre-bind.php
+- Configurer :
+  VLM_XMPP_HOST et VLM_XMPP_HTTP_BIND dans conf/param.php
 
 # TODO LATER
+* PROSODY : "ignore_presence_priority = true"
 * passerelle irc/jabber avec mod_ircd
 * intégration avec les quicks news 
 * mod_server_status : pourquoi faire ?
-* Faire un /ws/jabber/ ?
 * adapter le module de mail offline pour utiliser l'email de contact du joueur
 * meilleure intégration vcard ?
-
-# Conversejs : Paramètrage à considérer :
-- allow_otr : False pour éviter les problèmes inter-clients ?
-- allow_registration : False (pour mémoire)
-- auto_list_rooms : True (pour afficher les chat rooms de races, notamment)
-- auto_subscribe : True (pour épargner un clic aux joueurs qui pourront toujours blacklister par la suite ?)
-- bosh_service_url : Obligatoire pour que ça marche
-- message_carbons : True pour permettre de chatter indifférement et en meme temps dans les outils et dans le site
-- prebind et prebind url : Pour maintenir la session
-- show_controlbox_by_default : A CREUSER
-- xhr_user_search et xhr_user_search_url : Pour avoir un annuaire des joueurs (ticket #798)
-- allow_logout (NOn documenté : nécessaire pour le prebinding)
-
+- mieux paramètrer la ressource
