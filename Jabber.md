@@ -14,29 +14,35 @@ Plusieurs raisons :
 ### Pourquoi un chat / une messagerie instantannée, cahier des charges
 
 On veut :
-- permettre aux joueurs de dialoguer en 1-to-1
+- permettre aux joueurs de dialoguer en 1-to-1 **OK**
   - incidemment : pouvoir accompagner plus facilement les nouveaux arrivants.
   - idéalement : par clic simple sur le ranking pour dialoguer avec un joueur
-  - à minima : en favorisant la recherche d'amis sur la base du boat ou du playername
+  - à minima : en favorisant la recherche d'amis sur la base du boat ou du playername **OK**
 - permettre aux joueurs de dialoguer autour d'une course (chat de groupe)
   - idéalement : par clic simple en tête de ranking ou sur un icone à côté de ~id d'une course
   - à minima en affichant la liste des "chat de groupe" disponibles.
-- de manière transparente (connecté au site de vlm = connecté au chat) (Cf. notion de prebind)
-  - idéalement de manière complètement transparente : le chat dans un outil est "cloné" en // dans le site et vice-versa (Cf. carbon)
-- en disposant des fonctions d'auto modération (bloquer un user par exemple)
+- de manière transparente (connecté au site de vlm = connecté au chat) (Cf. notion de prebind) **OK**
+  - idéalement de manière complètement transparente : le chat dans un outil est "cloné" en // dans le site et vice-versa (Cf. carbon) **OK**
+- en disposant des fonctions d'auto modération (bloquer un user par exemple) **OK via un client dédié**
   - idéalement en disposant pour les admins de fonction de modération plus globale
 - optionnellement,
-  - permettre la gestion de message offline (ou envoi par mail)
+  - permettre la gestion de message offline **OK**
+  - recevoir les messages offline par envoi par mail
   - faire une passerelle IRC (mod_ircd)
   - intégrer avec les quicknews (broadcast aux utilisateurs connectés)
-  - en profiter pour gérer une image d'avatar (science fiction)
+  - en profiter pour gérer une image d'avatar (à revoir avec l'utilisation vcard... ldap .. science-fiction...)
 
-Dans les tickets :
-- #669 : Client web jabber (conversejs ?)
+## Dans les tickets :
+-  #669 : Client web jabber (Converse.js : https://github.com/jcbrand/converse.js)
 - #793 : Chat interboat (Ticket maître : porte les commits du service jabber)
-- #797 : Web service pour identifiants
+- #797 : Web service pour identifiants :
+  - /ws/playerinfo/profile.php
+  - /ws/boatinfo/profile.php
+  - /ws/serverinfo/misc.php
 - #798 : Web service de recherche de joueur
+  - /ws/playerinfo/list.php
 - #799 : Url de prebind
+  - /xmpp-pre-bind.php
 
 ## Documents de référence utilisés / lus
 - DNS : http://prosody.im/doc/dns
@@ -53,17 +59,17 @@ Dans les tickets :
 - https://github.com/candy-chat/xmpp-prebind-php
 - https://github.com/jappix/jappix/wiki/BoshServer
 - http://postblue.info/prosody-debian-wheezy/
+- https://github.com/jaxl/JAXL
 
 # Installation & configuration du serveur jabber #793
 ## Paramètres :
 - url pour le serveur jabber : iridium.v-l-m.org
 - url pour les chats de groupes : vhf.iridium.v-l-m.org
-- adaptation pour testing : ir|vhf.ir.testing.v-l-m.org
+- adaptation pour testing : (vhf.)ir.testing.v-l-m.org
 
 ## DNS
-- Configurer deux CNAME iridium et vhf vers neptune2.v-l-m.org
-- Ajouter la déclaration des services jabber
-
+- Configurer deux CNAME iridium et vhf vers neptune2.v-l-m.org (sur les 2 domaines v-l-m.org et virtual-loup-de-mer.org)
+- Optionnel : Ajouter la déclaration des services jabber
     _xmpp-client._tcp.v-l-m.org 3600 IN SRV 10 100 5222 iridium.v-l-m.org.
     _xmpp-server._tcp.v-l-m.org 3600 IN SRV 10 100 5269 iridium.v-l-m.org.
 
@@ -107,8 +113,16 @@ Dans les tickets :
 
 # PREBINDING
 - tout est déjà dans le code avec site/xmpp-pre-bind.php
-- Configurer :
-  VLM_XMPP_HOST et VLM_XMPP_HTTP_BIND dans conf/param.php
+- Activer le chat dans conf/param.php
+  define_if_not("VLM_XMPP_ON", false);
+- Optionnel (si pas instance de prod) :
+  VLM_XMPP_HOST et VLM_XMPP_HTTP_BIND_URL dans conf/param.php
+  
+# Notifications
+  - configurer le dépot wheezy-backports
+  - `apt-get install php-monolog`
+  - le reste est pré intégré dans externals
+  - configurer les différents paramètres pour le bot dans conf/param.php
 
 # TODO LATER
 * PROSODY : "ignore_presence_priority = true"
