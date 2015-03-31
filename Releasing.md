@@ -12,7 +12,8 @@
 * [[Release de la 0.22|releasing0.22]] *OK*
 * [[Release de la 0.23|releasing0.23]] *OK*
 * [[Release de la 0.24|releasing0.24]] *OK*
-* [[Release de la 0.26|releasing0.26]]
+* [[Release de la 0.26|releasing0.26]] *OK*
+* [[Release de la 0.26|releasing0.27]] *OK*
 
 # Préparation J-15
 
