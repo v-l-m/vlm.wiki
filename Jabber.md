@@ -76,15 +76,16 @@ On veut :
 ## PROSODY 0.9 (exemple pour testing sur wheezy)
 - déclarer le dépôt prosody comme vu là : http://prosody.im/download/package_repository
 - `apt-get install prosody-0.9 lua-dbi-mysql lua-event lua-zlib`
-- `openssl genrsa -out /etc/prosody/certs/ir.testing.v-l-m.org.key 2048`
-- `openssl req -new -x509 -key /etc/prosody/certs/ir.testing.v-l-m.org.key -out /etc/prosody/certs/ir.testing.v-l-m.org.cert -days 1095`
-- `cp /home/vlm/vlmcode/hosting/conf/jabber.v-l-m.org.cfg.lua.dist /etc/prosody/conf.avail/ir.testing.v-l-m.org.cfg.lua`
+- `openssl genrsa -out /etc/prosody/certs/iridium.v-l-m.org.key 2048`
+- `openssl req -new -x509 -key /etc/prosody/certs/iridium.v-l-m.org.key -out /etc/prosody/certs/iridium.v-l-m.org.cert -days 1095`
+- `cp /home/vlm/vlmcode/hosting/conf/iridium.v-l-m.org.cfg.lua.dist /etc/prosody/conf.avail/iridium.v-l-m.org.cfg.lua`
 - adapter les domaines
-- `ln -sf /etc/prosody/conf.avail/ir.testing.v-l-m.org.cfg.lua /etc/prosody/conf.d/ir.testing.v-l-m.org.cfg.lua`
+- `ln -sf /etc/prosody/conf.avail/iridium.v-l-m.org.cfg.lua /etc/prosody/conf.d/iridium.v-l-m.org.cfg.lua`
 - `cp /home/vlm/vlmcode/hosting/conf/prosody.cfg.lua.dist /etc/prosody/prosody.cfg.lua`
 - adapter les domaines, et le mot de passe de mysql
 - `/etc/init.d/prosody restart`
-- verifier l'ouverture des ports : `telnet testing.v-l-m.org 5222`
+- verifier l'ouverture des ports : `telnet iridium.v-l-m.org 5222`
+
 
 ## BOSH SERVER : PUNJAB
 - installation de punjab
@@ -101,8 +102,8 @@ On veut :
   - configurer le vhost apache (port 80) en copiant la conf dans le vhost vlm
 
         <Location /http-bind >
-            ProxyPass  http://ir.testing.v-l-m.org:5280/http-bind/
-            ProxyPassReverse  http://ir.testing.v-l-m.org:5280/http-bind/
+            ProxyPass  http://iridium.v-l-m.org:5280/http-bind/
+            ProxyPassReverse  http://iridium.v-l-m.org:5280/http-bind/
             Header set Access-Control-Allow-Origin "*"
         </Location>
 

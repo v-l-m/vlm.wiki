@@ -28,7 +28,7 @@ Release prévue le 01/04/2015
 
 (A J-1 ou J-2)
 
-* [ ] *brancher* la nouvelle version en copiant depuis le trunk 
+* [x] *brancher* la nouvelle version en copiant depuis le trunk 
   * ne pas le faire trop tôt, au risque d'avoir a faire beaucoup de merge
   * penser à changer le site/version.txt après avoir branché
 * [ ] *basculer* alors testing sur cette nouvelle branche
