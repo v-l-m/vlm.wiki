@@ -31,8 +31,8 @@ Release prévue le 01/04/2015
 * [x] *brancher* la nouvelle version en copiant depuis le trunk 
   * ne pas le faire trop tôt, au risque d'avoir a faire beaucoup de merge
   * penser à changer le site/version.txt après avoir branché
-* [ ] *basculer* alors testing sur cette nouvelle branche
-* [ ] *Vérifier* que les instruction sont à jour
+* [x] *basculer* alors testing sur cette nouvelle branche
+* [x] *Vérifier* que les instruction sont à jour
   * dans base/UPDATE
   * hosting/UPGRADE sont à jour
 * [ ] Jouer une bascule à partir des données de prod
@@ -40,7 +40,6 @@ Release prévue le 01/04/2015
   * import sur testing
   * bascule test
   * réimport des données initiales de testing
-* [ ] *Vérifier* les  [wiki:releaseHints chausses trappes] d'un upgrade
 * [ ] *Préparer* le message de communication pour le forum, le pousser dans site/RELEASE (en anglais)
 * [ ] *Mettre à jour* le milestone dans trac avec les releases notes (en français) et lien wiki utilsateurs.
 * [ ] *Poster* un message sur le forum et les réseaux sociaux pour annoncer une possible perturbation.

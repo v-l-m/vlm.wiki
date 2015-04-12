@@ -137,7 +137,7 @@ Merci
 
   * 1.7 Configuration de la récupération des gribs (serveur maitre)
     * 1.7.1 Déployer le module grib : `$ ~/scripts/maj_module.sh grib`
-    * 1.7.2 Compiler [http://www.nco.ncep.noaa.gov/pmb/codes/GRIB2/ cnvgrib] et l'installer dans ~/bin (VLMBIN) Cf. Wiki
+    * 1.7.2 Compiler [http://www.nco.ncep.noaa.gov/pmb/codes/GRIB2/](cnvgrib) et l'installer dans ~/bin (VLMBIN) Cf. [CompilerCnvgrib]
     * 1.7.3 Lancer manuellement `$ ~/bin/noaa.sh 00|06|12|18` (suivant l'horaire GMT). Vérifier le retour dans vlmdatas/grib/logs.txt
     * 1.7.4 Déclarer le crontab (utiliser VLMJEUROOT/grib/crontab.example comme exemple)
     * 1.7.5 Déclarer VLMGRIBUSER dans le script de configuration (voir VLMRACINE/conf/conf_script)
@@ -147,6 +147,7 @@ Merci
     * 1.7.6.3 N'oubliez pas que VLMRACINE doit être déclaré
     * 1.7.7 Pour démarrer le windserver en manuel (utile pour une installation en local) `$VLMRACINE/vlmcode/grib/windserver.sh start` (stop pour le stopper)
     * 1.7.8 (optionnel) déclarer un vhost grib.vlm.org en se basant sur l'exemple grib.vhost.example et vérifier le param.php pour l'url de gribs
+    * 1.7.9 (optionnel) Compiler [http://ftp.cpc.ncep.noaa.gov/wd51we/gribw/gribw.tar](ggrib) et l'installer dans `~/bin` (VLMBIN)
 
   * 1.8 Configuration de la récupération des gribs (serveur esclave)
     * 1.8.1 faire les 1.7.1 & 1.7.2 & 1.7.5 & 1.7.6
@@ -186,6 +187,7 @@ Merci
       * 3.1.1 lister les modules via `~/scripts/maj_module.sh`
       * 3.1.2 installer (ou réinstaller) chaque module de la liste via `~/scripts/maj_module.sh NOMDUMODULE` (site, lib/phpcommon medias guest_map jvlm externals)
       * 3.1.3 configurer le vhost en le pointant vers ~/vlmcode/site en s'inspirant de l'exemple apache.vhost.example qui est dans le répertoire conf).
+```
         #Les logs doivent aller dans $VLMLOG/apache2
         #Exemple de configuration d'Apache en local (localhost) - Fichier /etc/apache2/sites-available/vlm
         #/home/vlm/vlmcode est le chemin d'hébergement des fichiers de vlm
@@ -210,12 +212,13 @@ Merci
                AddType application/x-httpd-php .php
            </Directory>
         </VirtualHost>
-
+```
       * 3.1.4 créer le répertoire $VLMLOG s'il n'existe pas déjà
       * 3.1.5 Compléter le fichier /etc/hosts si nécessaire. Exemple : `127.0.1.1       vlm`
       * 3.1.6 Activation de l'hôte virtuel `sudo a2ensite vlm`
       * 3.1.7 On redémarre apache `sudo /etc/init.d/apache2 reload`
       * 3.1.4 vérifiez vos fichiers de configuration (notamment conf_htaccess)
+```
         #Exemple de fichier $VLMRACINE/vlmcode/site/.htaccess
 
         <Files /f_windAtPosition.php>
@@ -235,7 +238,7 @@ Merci
         * 3.1.8 redémarrer apache `/etc/init.d/apache restart`
 
         #En configuration local, si tout va bien, quand vous tapez `http://vlm/` dans votre navigateur préféré votre VLM arrive :)
-
+```
   * 3.2 Installer les cartes gshhs (Opération longues a cause des downloads):
     * 3.2.1 déployer le module 'maps'
     * 3.2.2 Automatique, le script suivant va se lancer `./init-gshhs.sh`

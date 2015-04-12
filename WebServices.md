@@ -1,4 +1,4 @@
-#Webservices offerts par Vlm.
+**Webservices offerts par Vlm.**
 
 * Les webservices travaillent avant tout en json. 
    * Le format texte est gardé pour la compatibilité provisoirement mais *n'est pas garanti*.
@@ -85,7 +85,7 @@ Renvoie le profile d'un joueur
 
 ## playerinfo/fleet.php & fleet_private.php
 
-Le WS de gestion de la flotte d'un joueur est défini à la page [wiki:Gestion_flotte_joueur Gestion flotte joueur]
+Le WS de gestion de la flotte d'un joueur est défini à la page [GestionFlotteJoueur]
 
 # raceinfo /
 
@@ -102,6 +102,10 @@ Liste des courses
 * arguments : idr = numérique entier > 0 représentant le numéro de la course.
 * retour : une liste de réels dans le champ 'reals', avec en prime la date de la dernière mise à jour des tracks
 
+# windinfo /
+
+* Voir [WebServicesWindinfo]
+
 # boatsetup /
 
 ## généralités
@@ -109,14 +113,14 @@ Liste des courses
 * <sujet_verb> permet de choisir l'action parmi : (*pilot_set_', '''target_set''', '''pilototo_add''', '''pilototo_delete''', '''pilototo_update''', '''prefs_set''','_race_subscribe*)
 * paramètre unique en POST : *parms* un dictionnaire json
   * exemple : 
-	
-	{"pim":3,"pip":{"targetlat":1.1,"targetlong":-2.2,"targetandhdg":3.3},"debug":true,"idu":9343}
-	
+  
+  {"pim":3,"pip":{"targetlat":1.1,"targetlong":-2.2,"targetandhdg":3.3},"debug":true,"idu":9343}
+  
 * le GET est accepté pour l'instant, mais attention à l'encodage des urls (idem que pour le POST, même si les navigateurs le font automatiquement en général)
 * Le POST doit être encodé en ASCII, mais le champ JSON contenant les données doît être URL encodé. Ce qui donne un POST dans le genre ci-dessous envoyé au serveur:
-	
-	parms=%7B%22taskid%22%3A98254%2C%20%22pim%22%3A2%2C%22pip%22%3A123%2C%22debug%22%3Atrue%2C%22tasktime%22%3A1324567890%2C%22idu%22%3A10548%7D
-	
+  
+  parms=%7B%22taskid%22%3A98254%2C%20%22pim%22%3A2%2C%22pip%22%3A123%2C%22debug%22%3Atrue%2C%22tasktime%22%3A1324567890%2C%22idu%22%3A10548%7D
+  
  _Il ne faut bien sur pas URLencoder le parms=, sinon le = devient un %3B et la requete ne passe pas_
 
 ## liste des clefs disponibles
@@ -157,67 +161,44 @@ Fournir les deux paramètres suivants tous les deux obligatoires:
 
 ### Définition du mode de navigation
 * MAJ WP ET PIM3
-	
-	/ws/boatsetup/pilot_set.php?parms={"pim":3,"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}
-	
-
+  * ```/ws/boatsetup/pilot_set.php?parms={"pim":3,"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}```
 * MAJ CAP PIM1
-	
-	/ws/boatsetup/pilot_set.php?parms={"pim":1,"pip":340,"debug":true,"idu":10573}
-	
-
+  * ```/ws/boatsetup/pilot_set.php?parms={"pim":1,"pip":340,"debug":true,"idu":10573}```
 * MAJ ANGLE PIM2
-	
-	/ws/boatsetup/pilot_set.php?parms={"pim":2,"pip":50,"debug":true,"idu":10573}
-	
-
-* MAJ SIMPLE PIM3, 4 et 5
-	
-	/ws/boatsetup/pilot_set?parms={"pim":3,"idu":10573}
-	/ws/boatsetup/pilot_set.php?parms={"pim":4,"idu":10573}
-	/ws/boatsetup/pilot_set.php?parms={"pim":5,"idu":10573}
-	
+  * ```/ws/boatsetup/pilot_set.php?parms={"pim":2,"pip":50,"debug":true,"idu":10573}```
+* MAJ SIMPLE PIM3, 4 et 5  
+  * ```/ws/boatsetup/pilot_set?parms={"pim":3,"idu":10573}```
+  * ```/ws/boatsetup/pilot_set.php?parms={"pim":4,"idu":10573}```
+  * ```/ws/boatsetup/pilot_set.php?parms={"pim":5,"idu":10573}```
 
 ### Définition du WP
 
 * MAJ WP UNIQUEMENT
-	
-	/ws/boatsetup/target_set.php?parms={"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}
-	
-
+  * ```/ws/boatsetup/target_set.php?parms={"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}```
 
 ### Configuration du Pilototo
-* PILOTOTO_ADD un pim3 et passage du WP
-	
-	/ws/boatsetup/pilototo_add.php?parms={"tasktime":1275307500,"pim":3,"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}
-	
 
+* PILOTOTO_ADD un pim3 et passage du WP
+  ```/ws/boatsetup/pilototo_add.php?parms={"tasktime":1275307500,"pim":3,"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}```
+  
 * PILOTOTO_UPDATE
   * PIM 3,4 ou 5
-	
-	/ws/boatsetup/pilototo_update.php?parms={"taskid":98237,"tasktime":1275313000,"pim":3,"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}
-	
+  ```/ws/boatsetup/pilototo_update.php?parms={"taskid":98237,"tasktime":1275313000,"pim":3,"pip":{"targetlat":42.8,"targetlong":-7,"targetandhdg":180},"debug":true,"idu":10573}```  
   * PIM 1 ou 2 : "pip":-45
 
 * PILOTOTO_DELETE
-	
-	/ws/boatsetup/pilototo_delete.php?parms={"taskid":98237,"debug":true,"idu":10573}
-	
-
+  * ```/ws/boatsetup/pilototo_delete.php?parms={"taskid":98237,"debug":true,"idu":10573}```
 * Vous pouvez obtenir la liste des ordres *après''' mise à jour en passant en outre le paramètre *"list_on_success":true
 
 ### Gestion des préférences utilisateur sur le serveur
 
 #### PREFS_SET
-	
-	/ws/boatsetup/prefs_set.php?parms={"idu":9343, "prefs" : {"maparea" :  13}, "debug":true}
-	
+  
+  /ws/boatsetup/prefs_set.php?parms={"idu":9343, "prefs" : {"maparea" :  13}, "debug":true}
 
 #### PREFS_SET en switchant d'user
- 
-	
-	/ws/boatsetup/prefs_set.php?select_idu=9343&parms={"idu":9343, "prefs" : {"maparea" :  13}, "debug":true}
-	
+  
+  /ws/boatsetup/prefs_set.php?select_idu=9343&parms={"idu":9343, "prefs" : {"maparea" :  13}, "debug":true}
 
 #### Liste des clefs
    * mapOpponents : Type d'affichage des concurrents
