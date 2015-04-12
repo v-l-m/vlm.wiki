@@ -10,6 +10,7 @@ Il faut donner les opérations manuelles pour by passer ce téléchargement.
 Certaines opérations en base peuvent être longue sur la prod. Il faut se méfier :
 * du temps que ça prend
 * des effets collatéraux de la réplication
+* de la taille des index et des file system associés
 
 # Penser aux données générées à l'extérieur des procédures de déploiement
 
@@ -52,7 +53,6 @@ Ca évite de gérer la crise pendant la release !
 
 * Exemple :
 
-	
 	lvextend -L 20G /dev/vgdata/lv_mysqllog
 	resize2fs /dev/vgdata/lv_mysqllog
 	

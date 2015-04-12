@@ -85,7 +85,7 @@ Renvoie le profile d'un joueur
 
 ## playerinfo/fleet.php & fleet_private.php
 
-Le WS de gestion de la flotte d'un joueur est défini à la page [GestionFlotteJoueur]
+Le WS de gestion de la flotte d'un joueur est défini à la page [[GestionFlotteJoueur]]
 
 # raceinfo /
 
@@ -104,7 +104,7 @@ Liste des courses
 
 # windinfo /
 
-* Voir [WebServicesWindinfo]
+* Voir [[WebServicesWindinfo]]
 
 # boatsetup /
 

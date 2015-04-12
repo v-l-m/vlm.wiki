@@ -14,6 +14,7 @@
 * [[Release de la 0.24|releasing0.24]] *OK*
 * [[Release de la 0.26|releasing0.26]] *OK*
 * [[Release de la 0.27|releasing0.27]] *OK*
+* [[Release de la 0.28|releasing0.28]] *OK*
 
 # Préparation J-15
 
@@ -37,7 +38,7 @@
   * penser à envoyer le lien vers la liste des tickets
   * éventuellement insister sur certains bugs qui nécessitent plus de tests.
   * toujours insister pour que l*'interface d'admin* soit testée
-* [ ] *Demander* une mise à jour de la traduction sur le forum [http://www.virtual-winds.com/forum/index.php?showtopic=5830&view=getlastpost] en utilisants `./tests/check-translation.sh`
+* [ ] *Demander* une mise à jour de la traduction sur le [http://www.virtual-winds.com/forum/index.php?showtopic=5830&view=getlastpost](forum) en utilisants `./tests/check-translation.sh`
 * [ ] A chaque commit, vérifier que testing est à jour
 
 # Préproduction (RC2) J-1
@@ -56,7 +57,7 @@
   * import sur testing
   * bascule test
   * réimport des données initiales de testing
-* [ ] *Vérifier* les  [wiki:releaseHints chausses trappes] d'un upgrade
+* [ ] *Vérifier* les  [[chausses trappes|ReleaseHints]] d'un upgrade
 * [ ] *Préparer* le message de communication pour le forum, le pousser dans site/RELEASE (en anglais)
 * [ ] *Mettre à jour* le milestone dans trac avec les releases notes (en français) et lien wiki utilsateurs.
 * [ ] *Poster* un message sur le forum et les réseaux sociaux pour annoncer une possible perturbation.
