@@ -26,3 +26,6 @@ Input :
 Ouput :
 * une liste d'url qui permettent d'obtenir les tuiles dans le format : CACHE/gribtiles/SOUTH/WEST/DATE.STEP.grb
  * CACHE est cache.v-l-m.org ou v-l-m.org/cache/
+ * exemples : 
+   * http://cache.v-l-m.org/gribtiles/20/20/2015041200.15.grb
+   * http://v-l-m.org/cache/gribtiles/20/20/2015041200.15.grb
