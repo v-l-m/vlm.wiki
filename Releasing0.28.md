@@ -3,11 +3,11 @@ Release prévue le XXX ?
 # Préparation J-15
 
 * [x] Dupliquer cette page en la renommant, et ajouter le lien d'historique (en cours) en bas de cette page.
-* [ ] *Se mettre d'accord sur une date de release* avec les admins du serveur, les devs et le comité (pour que tout le monde soit dispo en cas de problème).
+* [X] *Se mettre d'accord sur une date de release* avec les admins du serveur, les devs et le comité (pour que tout le monde soit dispo en cas de problème).
   * [ ] il vaut mieux se mettre d'accord sur une date à court terme (< 10 jours)
   * [ ] utiliser [doodle](http://doodle.com) pour le sondage.
-* [ ] Faire un premier tri dans les bugs qu'il est possible de corriger à court terme et les autres
-* [ ] *Vérifier* que testing porte la dernière version du trunk
+* [X] Faire un premier tri dans les bugs qu'il est possible de corriger à court terme et les autres
+* [X] *Vérifier* que testing porte la dernière version du trunk
 * [ ] *Nommer* le Milestone N+2 et le créer dans github
 * [ ] Annoncer la date de release probable sur le forum
 * [ ] Créer la page dans le wiki utilisateur quand il y a des modifications importantes à venir. 
