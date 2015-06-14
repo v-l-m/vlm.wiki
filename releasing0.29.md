@@ -7,7 +7,7 @@
 * [X] Faire un premier tri dans les bugs qu'il est possible de corriger à court terme et les autres
 * [] *Vérifier* que testing porte la dernière version du trunk
 * [ ] *Nommer* le Milestone N+2 et le créer dans trac
-* [ ] *Déclarer* la version correspondante au milestone dans trac
+* [ ] *Déclarer* la version correspondante au milestone dans github
 * [ ] Annoncer la date de release probable sur le forum
 * [ ] Créer la page dans le wiki utilisateur quand il y a des modifications importantes à venir. 
 
