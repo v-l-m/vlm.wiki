@@ -1,4 +1,4 @@
-Release prévue le XXX ?
+Release prévue le 15/06/2015 ?
 
 # Préparation J-15
 
@@ -16,23 +16,23 @@ Release prévue le XXX ?
 
 (une semaine avant)
 
-* [ ] *Annoncer* / demander des tests fonctionnel ou de non régression par mail :
+* [X] *Annoncer* / demander des tests fonctionnel ou de non régression par mail :
   * destinataires : dev@v-l-m.org (admins), vlm@v-l-m.org (comité), vlm-devel@googlegroups.com (devs)
   * penser à envoyer le lien vers la liste des tickets
   * éventuellement insister sur certains bugs qui nécessitent plus de tests.
   * toujours insister pour que l*'interface d'admin* soit testée
 * [ ] *Demander* une mise à jour de la traduction sur le [http://www.virtual-winds.com/forum/index.php?showtopic=5830&view=getlastpost](forum) en utilisants `./tests/check-translation.sh`
-* [ ] A chaque commit, vérifier que testing est à jour
+* [X] A chaque commit, vérifier que testing est à jour
 
 # Préproduction (RC2) J-1
 
 (A J-1 ou J-2)
 
-* [ ] *brancher* la nouvelle version en copiant depuis le trunk 
+* [X] *brancher* la nouvelle version en copiant depuis le trunk 
   * ne pas le faire trop tôt, au risque d'avoir a faire beaucoup de merge
   * penser à changer le site/version.txt après avoir branché
-* [ ] *basculer* alors testing sur cette nouvelle branche
-* [ ] *Vérifier* que les instruction sont à jour
+* [X] *basculer* alors testing sur cette nouvelle branche
+* [X] *Vérifier* que les instruction sont à jour
   * dans base/UPDATE
   * hosting/UPGRADE sont à jour
 * [ ] Jouer une bascule à partir des données de prod
@@ -40,7 +40,7 @@ Release prévue le XXX ?
   * import sur testing
   * bascule test
   * réimport des données initiales de testing
-* [ ] *Vérifier* les  [[chausses trappes|ReleaseHints]] d'un upgrade
+* [X] *Vérifier* les  [[chausses trappes|ReleaseHints]] d'un upgrade
 * [ ] *Préparer* le message de communication pour le forum, le pousser dans site/RELEASE (en anglais)
 * [ ] *Mettre à jour* le milestone dans trac avec les releases notes (en français) et lien wiki utilsateurs.
 * [ ] *Poster* un message sur le forum et les réseaux sociaux pour annoncer une possible perturbation.
