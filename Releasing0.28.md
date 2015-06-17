@@ -8,7 +8,7 @@ Release prévue le 15/06/2015 ?
   * [ ] utiliser [doodle](http://doodle.com) pour le sondage.
 * [X] Faire un premier tri dans les bugs qu'il est possible de corriger à court terme et les autres
 * [X] *Vérifier* que testing porte la dernière version du trunk
-* [ ] *Nommer* le Milestone N+2 et le créer dans github
+* [X] *Nommer* le Milestone N+2 et le créer dans github
 * [ ] Annoncer la date de release probable sur le forum
 * [ ] Créer la page dans le wiki utilisateur quand il y a des modifications importantes à venir. 
 
@@ -35,16 +35,16 @@ Release prévue le 15/06/2015 ?
 * [X] *Vérifier* que les instruction sont à jour
   * dans base/UPDATE
   * hosting/UPGRADE sont à jour
-* [ ] Jouer une bascule à partir des données de prod
+* [X] Jouer une bascule à partir des données de prod
   * export dump-alive sur la prod
   * import sur testing
   * bascule test
   * réimport des données initiales de testing
 * [X] *Vérifier* les  [[chausses trappes|ReleaseHints]] d'un upgrade
-* [ ] *Préparer* le message de communication pour le forum, le pousser dans site/RELEASE (en anglais)
-* [ ] *Mettre à jour* le milestone dans trac avec les releases notes (en français) et lien wiki utilsateurs.
-* [ ] *Poster* un message sur le forum et les réseaux sociaux pour annoncer une possible perturbation.
-  * [ ] Forum Taverne : ?
+* [X] *Préparer* le message de communication pour le forum, le pousser dans site/RELEASE (en anglais)
+* [X] *Mettre à jour* le milestone dans trac avec les releases notes (en français) et lien wiki utilsateurs.
+* [X] *Poster* un message sur le forum et les réseaux sociaux pour annoncer une possible perturbation.
+  * [X] Forum Taverne : ?
   * [ ] G+ : ?
 * [ ] *Mettre une IC globale* pour prévenir les joueurs directement sur leur tableau de bord
 
@@ -59,12 +59,12 @@ Release prévue le 15/06/2015 ?
 
 # Communication (post Release)
  
-* [ ] *publier* le message d'information sur le forum.
+* [X] *publier* le message d'information sur le forum.
 * [ ] *Mettre à jour* le message d'IC pour dire que tout s'est bien passé
 * [ ] *relire* le wiki pour vérification, créer éventuellement les nouvelles fonctions non documentées.
 
 # Retour d'expérience
 
 * [ ] Mettre à jour les [[chausses trappes|ReleaseHints]]
-* [ ] Mettre à jour cette page
+* [X] Mettre à jour cette page
 
