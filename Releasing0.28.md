@@ -1,4 +1,4 @@
-Release prévue le 15/06/2015 ?
+Release le 15/06/2015
 
 # Préparation J-15
 
