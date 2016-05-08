@@ -21,8 +21,8 @@ NB: la création de WS racines n'est pas recommandé, et est même découragé.
 ## login.php
 
 Permet de se logguer en mode applicatif & http (ne fait rien d'autre). Necessite une auth http et de poster les champs suivants:
-### VLM_AUTH_USER: player name (ie adresse email du joueur)
-### VLM_AUTH_PW : mot de passe
+* VLM_AUTH_USER: player name (ie adresse email du joueur)
+* VLM_AUTH_PW : mot de passe
 
 ## logout.php
 
