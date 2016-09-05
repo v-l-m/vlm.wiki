@@ -70,7 +70,7 @@ Merci
 
   * 1.1 Début installation :
     * 1.1.1 se placer à la racine (exemple : `/home/vlm`
-    * 1.1.2 `$ wget http://dev.virtual-loup-de-mer.org/vlm/browser/trunk/hosting/scripts/install.sh?format=txt -O install.sh `
+    * 1.1.2 `$ wget http://dev.virtual-loup-de-mer.org/vlm/browser/trunk/hosting/scripts/install.sh?format=txt -O install.sh ` ou plutot copier le script install.sh à partir de github
     * 1.1.3 `$ source  install.sh V_0_24` (pour la branche V_0_24)
     * 1.1.4 Editer le fichier `~/.subversion/servers` et ajouter :
 
