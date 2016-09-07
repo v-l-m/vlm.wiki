@@ -113,7 +113,7 @@ Merci
   * 1.6 Configuration pour php & vlm-c
 
     * 1.6.1 Créer le lien symbolique depuis le répertoire des extensions php vers bin/lib
-      * exemple (en root): `$ ln -s /home/vlm/bin/lib/vlmc.so `php-config --extension-dir`/vlmc.so`
+      * exemple (en root): <> `$ ln -s /home/vlm/bin/lib/vlmc.so `php-config --extension-dir`/vlmc.so`>
       * Si PHP est compilé manuellement par vous, le répertoire des extensions de PHP n'est peut-être pas créé. Son nom est donné par la commande "php-config --extension-dir". S'il n'existe pas, créez le avant de continuer.
 
   * 1.6.2 Créer le lien symbolique depuis le répertoire inclus par défaut par php vers bin/lib
