@@ -147,7 +147,7 @@ Merci
     * 1.7.6.3 N'oubliez pas que VLMRACINE doit être déclaré
     * 1.7.7 Pour démarrer le windserver en manuel (utile pour une installation en local) `$VLMRACINE/vlmcode/grib/windserver.sh start` (stop pour le stopper)
     * 1.7.8 (optionnel) déclarer un vhost grib.vlm.org en se basant sur l'exemple grib.vhost.example et vérifier le param.php pour l'url de gribs
-    * 1.7.9 (optionnel) Compiler [http://ftp.cpc.ncep.noaa.gov/wd51we/gribw/gribw.tar](ggrib) et l'installer dans `~/bin` (VLMBIN)
+    * 1.7.9 (optionnel -tant qu'on n'a pas besoin du câche de gribtiles) Compiler [http://ftp.cpc.ncep.noaa.gov/wd51we/gribw/gribw.tar](ggrib) et l'installer dans `~/bin` (VLMBIN)
 
   * 1.8 Configuration de la récupération des gribs (serveur esclave)
     * 1.8.1 faire les 1.7.1 & 1.7.2 & 1.7.5 & 1.7.6
