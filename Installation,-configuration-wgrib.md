@@ -1,14 +1,13 @@
-1/ Aller chercher wgrib2 chez NOAA
+1/ Aller chercher wgrib chez NOAA
 cd ~vlm
 cd tmp
-wget http://www.ftp.cpc.ncep.noaa.gov/wd51we/wgrib2/wgrib2.tgz
+wget ftp://ftp.cpc.ncep.noaa.gov/wd51we/wgrib/wgrib.tar
 
 2/ Extraire le contenu de l'archive
-gunzip wgrib2.tgz
-tar xvf wgrib2.tar
+tar xvf wgrib.tar
 
 3/ Compiler
-cd grib2
+cd grib
 make
 
 4/ prendre un café en attendant....
