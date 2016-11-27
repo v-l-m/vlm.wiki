@@ -1,4 +1,4 @@
-1* Aller chercher wgrib chez NOAA
+# # # # # # # # # # 1* Aller chercher wgrib chez NOAA
 cd ~vlm
 cd tmp
 wget ftp://ftp.cpc.ncep.noaa.gov/wd51we/wgrib/wgrib.tar
