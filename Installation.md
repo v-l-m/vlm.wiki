@@ -155,6 +155,8 @@ Merci
     * 1.8.3 Déclarer le crontab (utiliser VLMJEUROOT/grib/crontab.slave.example comme exemple)
   * 1.9 Unit test de vlm-c : `$ php --define extension=vlmc.so ~/vlmcode/lib/vlm-c/php/vlmc-shm-unittest.php` => visualiser le résultat (sortie html)
 
+  * 1.9 [Installer WGrib2](https://github.com/v-l-m/vlm/wiki/Installation,-configuration-wgrib2)
+
 #Base Mysql
 
   * 2.0 Serveur mysql ( Install de la base mysql sur le serveur maître (NB: si elle existe déjà, sauter cette étape mais lire le fichier UPDATE du module base)
