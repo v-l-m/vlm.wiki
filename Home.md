@@ -8,7 +8,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 
 ##Contacts
 
-* English speakers welcome, please go to [[EnglishSpeaker]] or mail to dev _at _ v-l-m.org !
+* English speakers welcome
 * le canal irc #vlm_dev/irc.epiknet.org
 * Mailing liste. [https://groups.google.com/forum/#!forum/vlm-devel] (l'inscription sera modérée manuellement)
 * Si vous cherchez les points d'entrées sur les outils de vlm, c'est [[par là|Outils]]
