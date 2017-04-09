@@ -51,6 +51,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[Developpement]] Création  d'un environnement de dev (prérequis : savoir faire / avoir fait l'installation supra)
 * [[LoadBalancing]]
 * [[Deploiement]] & [[SyncJdd]] Synchro jdd de testing (réflexions)
+* [[SSL_VLM]] Configuration accès SSL pour JVLM et à terme VLM
 
 #Production
 * [[Piloter la release d'une version|Releasing]]
