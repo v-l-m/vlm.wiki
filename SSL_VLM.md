@@ -9,10 +9,9 @@ chmod a+x certbot-auto
 puis 
 sudo ./certbot-auto --apache
 
-(pour les sites de dev, passer par un certificat auto-signé)
-(openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout mysitename.key -out mysitename.crt)
+(pour les sites de dev, passer il faut aussi faire cela, sinon ça pose des soucis dans les navigateurs)
 
-2/ Mettre à jour le fichier ssl.conf apache pour indiquer les options du site (à reprendre du modèle VLM en ajoutant les entéres SSL).
+2/ Mettre à jour le fichier ssl.conf apache pour indiquer les options du site (à reprendre du modèle VLM en ajoutant les entrées SSL).
 
 3/ Enable le module SSL ainsi que le fichier de conf du site SSL
 a2enmod ssl
