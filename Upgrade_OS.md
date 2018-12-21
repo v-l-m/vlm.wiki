@@ -27,3 +27,7 @@
 * vérifier les redirects https 
 ## fixer prosody
 * regler iridium
+## Vérifier que tiles_g fonctionne correctement
+* Lancer une génération de tile (via force) et vérifier la présence du nouveau fichier
+* Recompiler si la génération n'a pas fonctionné
+* Vérifier que www-data a bien les droits pour écrire dans ~vlm/cache/gshhstiles
