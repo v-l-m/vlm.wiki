@@ -53,6 +53,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[Deploiement]] & [[SyncJdd]] Synchro jdd de testing (réflexions)
 * [[SSL_VLM]] Configuration accès SSL pour JVLM et à terme VLM
 * [[Upgrade_OS]] Liste des opérations pour la mise à jour du système d'exploitation
+* [[Upgrade_PHP7_MySql5.7]] Upgrade php7 et mysql 5.7
 
 #Production
 * [[Piloter la release d'une version|Releasing]]
