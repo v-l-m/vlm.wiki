@@ -74,6 +74,8 @@ maj_modules :
 	site
 	moteur
 
+vérifier le bon redé
+
 
 #Upgrade Python ?
 
