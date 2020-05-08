@@ -28,8 +28,9 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[Module lib/phpcommno|ModulePhpcommon]]
 * [[Module lib/vlm-c|ModuleVlm-c]] : une réécriture en C de la gestion du vent et des côtes.
 * [[Module grib|ModuleGrib]] : le module qui centralise la récupération des sources de données (vent pour l'instant) externe
+* [[Module clip_gshhs]] : Module de calcul des tuiles pour la cartophie VLM
 * [[Module tests|ModuleTests]] : répertorie les outils de tests du code de vlm
-* [[Module jvlm|ModuleJvlm]]
+* [[Module jvlm|ModuleJvlm]] : Nouvelle interface graphique de jeu
 * [[Licensing]] Politique de licence
 
 ##Conventions de développement
