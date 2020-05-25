@@ -18,6 +18,13 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 - Jabber : [[Jabber]]
 
 #Plongez dans le code
+* Installer et configurer un VM de dev
+* Installer VSCode (ou un ide de developpement js/npm friendly
+* Installer NodeJS depuis le site NodeJS
+
+*Extension recommandées pour VSCode :
+** Gulp
+** JSLint
 
 ##Documentation des modules
 * [[Module Base|ModuleBase]]
