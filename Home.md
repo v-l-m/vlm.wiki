@@ -23,7 +23,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * Installer NodeJS depuis le site NodeJS
 
 ## Extension recommandées pour VSCode :
-* Gulp (installer depuis node (npm install --global gulp-cli)
+* Gulp (installer depuis node (npm install --global gulp-cli puis npm install --save-dev gulp)
 * JSLint
 
 ## Documentation des modules
