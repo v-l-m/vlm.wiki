@@ -13,20 +13,20 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * Mailing liste. [https://groups.google.com/forum/#!forum/vlm-devel] (l'inscription sera modérée manuellement)
 * Si vous cherchez les points d'entrées sur les outils de vlm, c'est [[par là|Outils]]
 
-##Work in progress
+## Work in progress
 
 - Jabber : [[Jabber]]
 
-#Plongez dans le code
+# Plongez dans le code
 * Installer et configurer un VM de dev
 * Installer VSCode (ou un ide de developpement js/npm friendly
 * Installer NodeJS depuis le site NodeJS
 
-# Extension recommandées pour VSCode :
+## Extension recommandées pour VSCode :
 * Gulp
 * JSLint
 
-##Documentation des modules
+## Documentation des modules
 * [[Module Base|ModuleBase]]
 * [[Module hosting|ModuleHosting]]  : ce qui permet de gèrer facilement le serveur de test
 * [[Module site|ModuleSite]] qui contient aussi les [[webservices]
@@ -40,11 +40,11 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[Module jvlm|ModuleJvlm]] : Nouvelle interface graphique de jeu
 * [[Licensing]] Politique de licence
 
-##Conventions de développement
+## Conventions de développement
 * [[ConventionsCodeVlm]]
 * [[ConventionsGestionDesErreurs]]
 
-##Autres Docs
+## Autres Docs
 * [[Gestion des Wp|Wp]]
 * [[Race]] Publication de courses ?
 * [[GestionFlotteJoueur]]
@@ -53,7 +53,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[SocialNetworks]] Connexion aux réseaux sociaux
 
 
-#Installation
+# Installation
 * [[Installation]] Installation des composants/de vlm sur l'hébergement de production
  * [[Compiler cnvgrib|CompilerCnvgrib]]
 * [[Developpement]] Création  d'un environnement de dev (prérequis : savoir faire / avoir fait l'installation supra)
@@ -63,7 +63,7 @@ Cet espace est destiné à coordonner les efforts de développement de [Vlm](htt
 * [[Upgrade_OS]] Liste des opérations pour la mise à jour du système d'exploitation
 * [[Upgrade_PHP7_MySql5.7]] Upgrade php7 et mysql 5.7
 
-#Production
+# Production
 * [[Piloter la release d'une version|Releasing]]
 * [[Faire une maintenance sur le serveur moteur|MaintenanceEngine]] i.e. : pouvoir basculer le moteur sur un serveur de secours
 * [[Historique des incidents|HistoriqueSuiviIncident]]
