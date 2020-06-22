@@ -15,9 +15,9 @@ Merci
   * 0.1.6 utilisateur utilisé pour le serveur de vent = `VLMGRIBUSER`
 
 ##0.2 Prérequis logiciels
-  * 0.2.0 Tous les prérequis debian en une seule commande : `apt-get install subversion php5 php5-cli php-config php5-dev php5-mysql php5-gd swig apache2 mysql-server unzip zip gzip libgd2-xpm-dev libpng12-dev libjasper-dev sudo make mytop apachetop mysqltuner ntpdate mailutils exim4 php5-curl curl gfortran libgfortran3`
+  * 0.2.0 Tous les prérequis debian en une seule commande : `apt-get install subversion php5 php5-cli  php5-dev php5-mysql php5-gd swig apache2 mysql-server unzip zip gzip libgd2-xpm-dev libpng12-dev libjasper-dev sudo make mytop apachetop mysqltuner ntpdate mailutils exim4 php5-curl curl gfortran libgfortran3`
   * 0.2.1 subversion (debian: `apt-get install subversion`)
-  * 0.2.2 php5 (debian: `apt-get install php5 php5-cli php-config php5-dev php5-mysql php5-gd`)
+  * 0.2.2 php5 (debian: `apt-get install php5 php5-cli  php5-dev php5-mysql php5-gd`)
   * 0.2.3 swig 1.3.36 ou > (debian: `apt-get install swig`).
       * Sur d'autres systemes (RHEL / CentOS), le compiler (choisir pour l'instant 1.3.36, même si 1.3.37 est disponible) :
 
